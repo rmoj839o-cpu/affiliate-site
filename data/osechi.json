@@ -1,5 +1,5 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "rows": [
   {
    "rank": 1,
@@ -48,7 +48,7 @@
   },
   {
    "rank": 6,
-   "short_name": "おせち 早割 2027 予約 和洋風",
+   "short_name": "おせち 完売間近 2027 予約 和洋風",
    "early": null,
    "deadline": "12/17まで",
    "temp": "冷凍",
@@ -57,16 +57,7 @@
   },
   {
    "rank": 7,
-   "short_name": "早割11 30迄 おせち 一人前 2027",
-   "early": "11/30まで",
-   "deadline": null,
-   "temp": "冷凍",
-   "servings": "1人前",
-   "dishes": null
-  },
-  {
-   "rank": 8,
-   "short_name": "エントリーで 本格京風おせち料理 京菜味のむら 2027 2026",
+   "short_name": "本格京風おせち料理 京菜味のむら 2027 2026 京菜味のむら",
    "early": null,
    "deadline": null,
    "temp": "冷凍",
@@ -74,7 +65,7 @@
    "dishes": "31品"
   },
   {
-   "rank": 9,
+   "rank": 8,
    "short_name": "おせち 2027年 20品 2~3人前 1段重",
    "early": null,
    "deadline": null,
@@ -83,13 +74,22 @@
    "dishes": "20品"
   },
   {
-   "rank": 10,
+   "rank": 9,
    "short_name": "おせち 2027 プレミアム和風おせち 1〜2人前 19品",
-   "early": "11/30まで",
+   "early": null,
    "deadline": null,
    "temp": "冷凍",
    "servings": "1〜2人前",
    "dishes": "19品"
+  },
+  {
+   "rank": 10,
+   "short_name": "2027年おせち 日本料理 一乃松 冷蔵 22品目",
+   "early": null,
+   "deadline": null,
+   "temp": "冷蔵",
+   "servings": "1〜2人前",
+   "dishes": "22品"
   }
  ],
  "evidence": [
