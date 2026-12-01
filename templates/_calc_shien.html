@@ -1,0 +1,41 @@
+  <!-- 電気・ガス料金支援（2026年12月〜2027年2月使用分）の値引き額の計算ツール -->
+  <div class="kero-pick calc" id="shien-calc">
+    <div class="calc-grid">
+      <label>電気：12月に使う量<span><input id="s-e12" type="number" inputmode="numeric" min="0" step="10" value="250"> kWh</span></label>
+      <label>電気：1月に使う量<span><input id="s-e1" type="number" inputmode="numeric" min="0" step="10" value="300"> kWh</span></label>
+      <label>電気：2月に使う量<span><input id="s-e2" type="number" inputmode="numeric" min="0" step="10" value="300"> kWh</span></label>
+      <label>ガスの種類<span><select id="s-gas">
+        <option value="city" selected>都市ガス</option>
+        <option value="lp">プロパンガス（LPガス）</option>
+        <option value="none">ガスは使っていない</option>
+      </select></span></label>
+      <label>ガス：1か月に使う量<span><input id="s-g" type="number" inputmode="decimal" min="0" step="1" value="15"> m³</span></label>
+    </div>
+    <div id="s-result" class="kero-result" aria-live="polite"></div>
+  </div>
+  <p class="method">値引きの単価は、資源エネルギー庁「電気・ガス料金支援」の数字です（電気・低圧：12月使用分1.0円/kWh、1・2月使用分4.5円/kWh。都市ガス：12月使用分4.0円/m³、1・2月使用分18.0円/m³）。使う量は、検針票や電力会社・ガス会社のアプリにある「使用量」を入れてください。</p>
+  <script>
+  (function () {
+    function $(id) { return document.getElementById(id); }
+    function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0; }
+    function yen(n) { return Math.round(n).toLocaleString("ja-JP") + "円"; }
+    var ids = ["s-e12", "s-e1", "s-e2", "s-gas", "s-g"];
+    function calc() {
+      var e12 = num("s-e12") * 1.0, e1 = num("s-e1") * 4.5, e2 = num("s-e2") * 4.5;
+      var gas = $("s-gas").value, g = num("s-g");
+      var city = gas === "city";
+      var g12 = city ? g * 4 : 0, g1 = city ? g * 18 : 0;
+      var total = e12 + e1 + e2 + g12 + g1 * 2;
+      $("s-g").disabled = gas === "none";
+      var html = "<p class=\"kero-big\">3か月で 約" + yen(total) + "<span>安くなる計算</span></p>" +
+        "<p>電気：12月 約" + yen(e12) + "、1月 約" + yen(e1) + "、2月 約" + yen(e2) + "（合計 約" + yen(e12 + e1 + e2) + "）</p>";
+      if (city) html += "<p>都市ガス：12月 約" + yen(g12) + "、1月 約" + yen(g1) + "、2月 約" + yen(g1) + "（合計 約" + yen(g12 + g1 * 2) + "）</p>";
+      if (gas === "lp") html += "<p class=\"kero-month\">プロパンガス（LPガス）は、今回の支援の<strong>対象外</strong>です。</p>";
+      $("s-result").innerHTML = html;
+      try { localStorage.setItem("shien-calc", JSON.stringify(ids.map(function (id) { return $(id).value; }))); } catch (e) {}
+    }
+    try { var a = JSON.parse(localStorage.getItem("shien-calc") || "null"); if (a) ids.forEach(function (id, i) { if (a[i] != null) $(id).value = a[i]; }); } catch (e) {}
+    ids.forEach(function (id) { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
+    calc();
+  })();
+  </script>
