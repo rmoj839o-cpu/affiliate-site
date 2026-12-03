@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}灯油18Lいくら？今週の灯油価格と安い県ランキング【毎週更新・{{ k.md }}調査】{% endblock %}
-{% block description %}灯油18Lは今いくら？{{ k.day_jp }}調査の全国平均は店頭{{ "{:,}".format(k.national.store) }}円（1L {{ k.national.liter }}円）、配達{{ "{:,}".format(k.national.deliv) }}円。いちばん安い県は{{ k.cheap[0].pref }}。47都道府県の灯油価格と、灯油が安い所（買う場所）のちがいを、資源エネルギー庁の調査をもとに毎週更新しています。{% endblock %}
+{% block description %}灯油18Lは今いくら？{{ k.day_jp }}調査の全国平均は店頭{{ "{:,}".format(k.national.store) }}円（1L {{ k.national.liter }}円）、配達{{ "{:,}".format(k.national.deliv) }}円。いちばん安い県は{{ k.cheap[0].pref }}。47都道府県の灯油価格と、灯油が安い所（買う場所）のちがいを、資源エネルギー庁の調査をもとに毎週更新しています（ガソリン価格も同じ調査で毎週更新）。{% endblock %}
 {% block head %}
 <script type="application/ld+json">
 {
@@ -17,6 +17,11 @@
   <p class="crumb"><a href="{{ base }}/guide/">暮らしの豆知識</a>{% if cat %} ＞ <a href="{{ base }}/{{ cat.slug }}/">{{ cat.title }}のランキング</a>{% endif %}</p>
   <h1>灯油18Lはいくら？今週の灯油価格と安い県ランキング【毎週更新】</h1>
 {% with byline_note = k.day_jp ~ "調査（" ~ k.pub_jp ~ "発表）" %}{% include "_byline.html" %}{% endwith %}
+  <nav class="fuel-switch" aria-label="燃料の価格">
+    <span class="on">灯油 18L {{ "{:,}".format(k.national.store) }}円</span>
+    {% if gas %}<a href="{{ base }}/guide/gasoline-kakaku/">ガソリン 1L {{ "%.1f"|format(gas.national.reg) }}円 ›</a>{% endif %}
+  </nav>
+  <p class="fuel-note">灯油とガソリンは、同じ国の調査（資源エネルギー庁）の数字を、毎週水曜日の発表のあとに更新しています。</p>
   <div class="answer">
     <p class="answer-label">今週の全国平均（店頭）</p>
     <p class="kero-big">18L {{ "{:,}".format(k.national.store) }}円<span>1Lあたり {{ k.national.liter }}円</span></p>
@@ -77,6 +82,7 @@
 <script>
 (function () {
   var rows = {{ k.rows | tojson }}, nat = {{ k.national | tojson }};
+  var other = {{ (gas.rows if gas else []) | tojson }}, otherUrl = "{{ base }}/guide/gasoline-kakaku/";
   var sel = document.getElementById("kero-pref"), out = document.getElementById("kero-result");
   function yen(n) { return n.toLocaleString("ja-JP") + "円"; }
   function show() {
@@ -89,11 +95,17 @@
       "<p>配達 " + yen(r.deliv) + "　／　全国で安いほうから <strong>" + r.rank + "位</strong>（47都道府県中）</p>" +
       "<p>全国平均より <strong>" + (gap > 0 ? "+" : "") + gap + "円</strong>" + (r.diff != null ? "、前の週より " + (r.diff > 0 ? "+" : "") + r.diff + "円" : "") + "</p>" +
       "<p class=\"kero-month\">石油ファンヒーターを1日5時間使うと、1か月の灯油代は<strong>約" + yen(month) + "</strong>（1時間0.15Lで計算）</p>";
+    var o = other.filter(function (x) { return x.pref === r.pref; })[0];
+    if (o) out.innerHTML += "<p class=\"fuel-other\">" + r.pref + "のガソリン：レギュラー1L <strong>" + o.reg.toFixed(1) + "円</strong>（<a href=\"" + otherUrl + "\">ガソリン価格の一覧</a>）</p>";
     out.hidden = false;
-    try { localStorage.setItem("kero-pref", sel.value); } catch (e) {}
+    try { localStorage.setItem("kero-pref", sel.value); localStorage.setItem("fuel-pref", r.pref); } catch (e) {}
   }
   sel.addEventListener("change", show);
-  try { var saved = localStorage.getItem("kero-pref"); if (saved && rows[saved]) { sel.value = saved; show(); } } catch (e) {}
+  try {
+    var saved = localStorage.getItem("kero-pref"), name = localStorage.getItem("fuel-pref");
+    if (name) rows.forEach(function (x, i) { if (x.pref === name) saved = String(i); });
+    if (saved && rows[saved]) { sel.value = saved; show(); }
+  } catch (e) {}
 })();
 </script>
 {% endblock %}
