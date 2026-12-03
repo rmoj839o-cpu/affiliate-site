@@ -1356,7 +1356,7 @@
     "reviews": {
      "quads:10000095": 572,
      "nissoplus:10000331": 39,
-     "roomy:10017920": 88,
+     "roomy:10017920": 89,
      "matsucame:10071734": 258,
      "duux-japan:10000100": 598,
      "roomy:10016494": 399,
@@ -1412,7 +1412,7 @@
      "dearcologne:10000961": 367,
      "eunicedress:10001896": 168,
      "tripleshop:10000214": 382,
-     "auc-risecreation:10004620": 6864,
+     "auc-risecreation:10004620": 6865,
      "myhomeshop:10000492": 549,
      "stargenius:10000003": 884,
      "irisplaza-r:10158594": 157,
@@ -1439,7 +1439,7 @@
      "linkjapan-iot:10000001": 120,
      "nature-remo:10000022": 133,
      "kitcut-ps:10130570": 107,
-     "dmastore:10000962": 578,
+     "dmastore:10000962": 579,
      "dmastore:10001098": 119
     }
    },
@@ -1535,8 +1535,8 @@
      "nexmoov:10000071": 635,
      "katushop:10000129": 1281,
      "mpowjapan:10000823": 3633,
-     "itsube-souken:10000266": 2913,
-     "hagoogi:10000255": 1066,
+     "itsube-souken:10000266": 2916,
+     "hagoogi:10000255": 1067,
      "momokashop:10000504": 533,
      "kukuya:10000147": 1548,
      "lifejoy-shop:10000093": 1026,
@@ -1583,7 +1583,7 @@
      "meisei:10000138": 1000
     },
     "reviews": {
-     "dasimon:10000020": 1638,
+     "dasimon:10000020": 1639,
      "zian:10000038": 3652,
      "aideall:10000056": 510,
      "tabtab:10003266": 28374,
@@ -1643,7 +1643,7 @@
      "stargenius:10000061": 422,
      "lifeonproducts:10000359": 471,
      "mikirona:10000063": 1360,
-     "hitidear:10000195": 358,
+     "hitidear:10000195": 359,
      "roomy:10016455": 720,
      "hitidear:10000121": 1128,
      "mikirona:10000095": 365
@@ -1658,10 +1658,10 @@
      "importshopaqua:10010734": 16500,
      "najimihouse:10004363": 4480,
      "zakkashop:10017170": 16500,
-     "bellevie-harima:10168348": 4199,
      "snailax-shop:10000152": 4480,
      "tiger-online:10004174": 5980,
-     "bruno-official:10000373": 9900
+     "bruno-official:10000373": 9900,
+     "roomy:10017792": 8800
     },
     "reviews": {
      "importshopaqua:10009903": 276,
@@ -1670,10 +1670,10 @@
      "importshopaqua:10010734": 422,
      "najimihouse:10004363": 308,
      "zakkashop:10017170": 237,
-     "bellevie-harima:10168348": 858,
      "snailax-shop:10000152": 332,
      "tiger-online:10004174": 293,
-     "bruno-official:10000373": 307
+     "bruno-official:10000373": 307,
+     "roomy:10017792": 286
     }
    },
    "futon-dryer": {
@@ -2095,7 +2095,7 @@
      "atex-net:10001706": 409,
      "roomy:10014274": 1146,
      "atex-net:10001779": 1144,
-     "leapgrow:10000735": 519,
+     "leapgrow:10000735": 520,
      "lazboy-q:10000023": 1274,
      "souda-1959:10000089": 125,
      "souda-1959:10000071": 292,
@@ -2381,7 +2381,7 @@
     "reviews": {
      "artpiece:10000484": 1027,
      "c-c-s:10000226": 615,
-     "mtkshop:10010525": 508,
+     "mtkshop:10010525": 509,
      "yiprefer:10002589": 1960,
      "dmastore:10000569": 292,
      "minatodenk:10752092": 249,
@@ -2611,7 +2611,7 @@
      "auc-kurashi-kaientai:10004116": 510,
      "tsukiji-chokusoubin:10001817": 431,
      "medakastory:10002098": 512,
-     "kumamoto-food:10002669": 16793,
+     "kumamoto-food:10002669": 16794,
      "medakastory:10002029": 1959,
      "amachan:10000003": 742
     }
