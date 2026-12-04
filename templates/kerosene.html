@@ -26,6 +26,7 @@
     <p class="answer-label">今週の全国平均（店頭）</p>
     <p class="kero-big">18L {{ "{:,}".format(k.national.store) }}円<span>1Lあたり {{ k.national.liter }}円</span></p>
     <p>{% if k.national.diff %}前の週より<strong>{{ "%+d"|format(k.national.diff) }}円</strong>。{% elif k.national.diff == 0 %}前の週と同じ値段です。{% endif %}いちばん安いのは<strong>{{ k.cheap[0].pref }}（{{ "{:,}".format(k.cheap[0].store) }}円）</strong>、いちばん高いのは<strong>{{ k.dear[0].pref }}（{{ "{:,}".format(k.dear[0].store) }}円）</strong>で、{{ "{:,}".format(k.dear[0].store - k.cheap[0].store) }}円の差があります。</p>
+    {% if k.yoy %}<p>去年の同じころ（{{ k.yoy.day_jp }}調査）は18L {{ "{:,}".format(k.yoy.store) }}円でした。<strong>1年で{{ "{:,}".format(k.yoy.diff|abs) }}円{{ "高く" if k.yoy.diff > 0 else "安く" }}</strong>なっています{% if k.yoy.diff > 0 %}（ポリタンク1本あたり）{% endif %}。</p>{% endif %}
     <p>灯油が安い所は、<strong>自分で買いに行くガソリンスタンドやホームセンター</strong>です。配達は全国平均で18L {{ "{:,}".format(k.national.deliv) }}円と、店頭より{{ "{:,}".format(k.national.deliv - k.national.store) }}円高くなります。</p>
   </div>
   <p>近くの安い店の探し方や、買う場所ごとのちがいは<a href="{{ base }}/guide/touyu-yasuku-kau/">灯油はどこで買うのが安い？</a>にまとめています。</p>
@@ -65,6 +66,19 @@
   </div>
   {% endif %}
 
+  <h2>今週の灯油の値段で、エアコンとくらべると</h2>
+  <p>ひとり暮らしの部屋（6畳くらい）を暖めたときの目安です。石油ファンヒーターは、今週の全国平均（1L {{ k.national.liter }}円）で計算しています。</p>
+  {% set lo = k.national.liter * 0.10 %}{% set hi = k.national.liter * 0.15 %}
+  <div class="table-scroll"><table class="qtable numeric labeled">
+    <thead><tr><th>暖房</th><th>1時間</th><th>1か月（1日5時間）</th></tr></thead>
+    <tbody>
+      <tr><td>石油ファンヒーター（灯油代）</td><td>約{{ lo|round|int }}〜{{ hi|round|int }}円</td><td>約{{ "{:,}".format(((lo * 150) / 10)|round|int * 10) }}〜{{ "{:,}".format(((hi * 150) / 10)|round|int * 10) }}円</td></tr>
+      <tr><td>エアコン（6畳用・設定20℃）</td><td>約5〜15円</td><td>約700〜2,200円</td></tr>
+      <tr><td>電気毛布（50W）</td><td>約1.6円</td><td>約230円</td></tr>
+    </tbody>
+  </table></div>
+  <p>石油ファンヒーターは1時間に灯油を0.10〜0.15L使う小さめの機種で、本体の電気代は入っていません。エアコンと電気毛布は電気1kWh＝31円、エアコンはパナソニックの6畳用の公表値です（くわしい条件は<a href="{{ base }}/guide/hitorigurashi-danbou-yasui/">ひとり暮らしの暖房、いちばん安いのはどれ？</a>）。灯油は部屋がすぐ暖まり、エアコンは長い時間つけると安い、と使い分けるのがおすすめです。お住まいの県の値段で計算するなら<a href="{{ base }}/guide/denkidai-keisan/">電気代・灯油代の計算ツール</a>へ。</p>
+
   <h2>配達は店頭より、全国平均で{{ "{:,}".format(k.national.deliv - k.national.store) }}円高い</h2>
   <p>18Lを1回配達してもらうと、自分で買いに行くより全国平均で{{ "{:,}".format(k.national.deliv - k.national.store) }}円高くなります。ひと冬に10回買うなら、{{ "{:,}".format((k.national.deliv - k.national.store) * 10) }}円ほどの差です。重いポリタンクを運ぶ手間と、どちらを取るかですね。</p>
 {% with hojo_h = "灯油の補助金は、12月から少しずつ小さくなる", hojo_note = "12月の1か月で基準価格は5円上がるので、原油の値段が変わらなければ、補助は1Lあたり5円くらい小さくなります（灯油18Lで約90円分）。" %}{% include "_hojo.html" %}{% endwith %}
@@ -96,6 +110,7 @@
     out.innerHTML = "<p class=\"kero-big\">店頭 18L " + yen(r.store) + "<span>1Lあたり " + r.liter + "円</span></p>" +
       "<p>配達 " + yen(r.deliv) + "　／　全国で安いほうから <strong>" + r.rank + "位</strong>（47都道府県中）</p>" +
       "<p>全国平均より <strong>" + (gap > 0 ? "+" : "") + gap + "円</strong>" + (r.diff != null ? "、前の週より " + (r.diff > 0 ? "+" : "") + r.diff + "円" : "") + "</p>" +
+      (r.yoy != null ? "<p>去年の同じころより <strong>" + (r.yoy > 0 ? "+" : "") + r.yoy.toLocaleString("ja-JP") + "円</strong></p>" : "") +
       "<p class=\"kero-month\">石油ファンヒーターを1日5時間使うと、1か月の灯油代は<strong>約" + yen(month) + "</strong>（1時間0.15Lで計算）</p>";
     var o = other.filter(function (x) { return x.pref === r.pref; })[0];
     if (o) out.innerHTML += "<p class=\"fuel-other\">" + r.pref + "のガソリン：レギュラー1L <strong>" + o.reg.toFixed(1) + "円</strong>（<a href=\"" + otherUrl + "\">ガソリン価格の一覧</a>）</p>";

@@ -6,7 +6,7 @@
 import io
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import requests
@@ -84,8 +84,44 @@ def parse(data: bytes):
     return out, gas
 
 
+def parse_series(data: bytes, since: str):
+    """【週次ファイル】（1990年からの時系列Excel）から、since 以降の週を返す（形は parse と同じ）。
+    去年の同じ時期とくらべるために使う。"""
+    import openpyxl
+    wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+
+    def sheet(name):
+        rows = wb[name].iter_rows(values_only=True)
+        head = [re.sub(r"\s", "", c) if isinstance(c, str) else None for c in next(rows)]
+        cols = {}
+        for i, h in enumerate(head):
+            if h == "全国":
+                cols[i] = "全国"
+            elif h in ("北海道局", "沖縄局"):
+                cols[i] = FULL[h[:-1]]
+            elif h and not h.endswith("局") and h in FULL:
+                cols[i] = FULL[h]
+        out = {}
+        for row in rows:
+            d = row[1] if len(row) > 1 else None
+            if not isinstance(d, datetime) or d.strftime("%Y-%m-%d") < since:
+                continue
+            vals = {key: row[i] for i, key in cols.items() if isinstance(row[i], (int, float))}
+            if len(vals) == len(PREFS) + 1:
+                out[d.strftime("%Y-%m-%d")] = vals
+        return out
+
+    store, deliv = sheet("灯油店頭"), sheet("灯油配達")
+    reg, hi, diesel = sheet("レギュラー"), sheet("ハイオク"), sheet("軽油")
+    kero = {d: {k: [round(v), round(deliv[d][k])] for k, v in vals.items()} for d, vals in store.items() if d in deliv}
+    gas = {d: {k: [round(v, 1), round(hi[d][k], 1), round(diesel[d][k], 1)] for k, v in vals.items()}
+           for d, vals in reg.items() if d in hi and d in diesel}
+    return kero, gas
+
+
 def update(db):
     """公表ページを見て、新しい週の結果が出ていれば取りこむ。失敗しても例外は外に出さない。"""
+    changed = False
     try:
         html = requests.get(RESULTS_URL, headers=HEADERS, timeout=30).text
         # 「結果詳細版（EXCEL形式）」は xlsx/YYMMDD.xlsx（5週分などの別ファイルは末尾に文字がつく）
@@ -93,19 +129,49 @@ def update(db):
         if not m:
             print("  ! 灯油価格: 結果詳細版のリンクが見つかりません")
             return False
-        if db.get("file") == m.group(1) and db.get("gas_file") == m.group(1):
-            return False
-        r = requests.get(BASE_URL + m.group(1), headers=HEADERS, timeout=60)
-        r.raise_for_status()
-        kero, gas = parse(r.content)
-        db["weeks"].update(kero)
-        db.setdefault("gas_weeks", {}).update(gas)
-        db["file"] = db["gas_file"] = m.group(1)
-        print(f"  灯油価格: {m.group(1)} を取りこみました")
-        return True
+        if db.get("file") != m.group(1) or db.get("gas_file") != m.group(1):
+            r = requests.get(BASE_URL + m.group(1), headers=HEADERS, timeout=60)
+            r.raise_for_status()
+            kero, gas = parse(r.content)
+            db["weeks"].update(kero)
+            db.setdefault("gas_weeks", {}).update(gas)
+            db["file"] = db["gas_file"] = m.group(1)
+            print(f"  灯油価格: {m.group(1)} を取りこみました")
+            changed = True
+        # 【週次ファイル】（時系列）から、記録にない過去の週（去年の同じ時期など）をうめる
+        s5 = re.search(r'href="[^"]*?(xlsx/(\d{6})s5\.xlsx)"', html)
+        if s5 and db.get("series_file") != s5.group(1):
+            r = requests.get(BASE_URL + s5.group(1), headers=HEADERS, timeout=120)
+            r.raise_for_status()
+            since = (datetime.now() - timedelta(weeks=KEEP_WEEKS)).strftime("%Y-%m-%d")
+            kero, gas = parse_series(r.content, since)
+            added = 0
+            for d, v in kero.items():
+                if d not in db["weeks"]:
+                    db["weeks"][d] = v
+                    added += 1
+            for d, v in gas.items():
+                db.setdefault("gas_weeks", {}).setdefault(d, v)
+            db["series_file"] = s5.group(1)
+            print(f"  灯油価格: 時系列 {s5.group(1)} から過去の週を{added}週ぶん足しました")
+            changed = True
     except Exception as e:  # 灯油価格が取れなくても、サイトの更新は止めない
         print(f"  ! 灯油価格の取得に失敗: {type(e).__name__}: {e}")
-        return False
+    return changed
+
+
+def _year_ago(weeks, day):
+    """day のちょうど1年前（364日前）にいちばん近い週。前後6日以内になければ None。"""
+    target = datetime.strptime(day, "%Y-%m-%d") - timedelta(days=364)
+    best = None
+    for k in weeks:
+        gap = abs((datetime.strptime(k, "%Y-%m-%d") - target).days)
+        if gap <= 6 and (best is None or gap < best[0]):
+            best = (gap, k)
+    if not best:
+        return None, {}
+    d = datetime.strptime(best[1], "%Y-%m-%d")
+    return {"day": best[1], "day_jp": f"{d.year}年{d.month}月{d.day}日"}, weeks[best[1]]
 
 
 def _pub(db, key, day):
@@ -125,14 +191,17 @@ def summary(db):
         return None
     day, cur = weeks[-1]
     prev = weeks[-2][1] if len(weeks) >= 2 else {}
+    yoy, last_year = _year_ago(dict(weeks), day)
     rows = []
     for p in PREFS:
         if p not in cur:
             continue
         store, deliv = cur[p]
         before = prev.get(p)
+        ago = last_year.get(p)
         rows.append({"pref": p, "store": store, "deliv": deliv, "liter": round(store / 18, 1),
-                     "diff": store - before[0] if before else None})
+                     "diff": store - before[0] if before else None,
+                     "yoy": store - ago[0] if ago else None})
     by_price = sorted(rows, key=lambda r: r["store"])
     for n, r in enumerate(by_price, 1):
         r["rank"] = n
@@ -147,6 +216,8 @@ def summary(db):
         "regions": [(name, rows[a:b]) for name, a, b in REGIONS],
         "national": {"store": nat[0], "deliv": nat[1], "liter": round(nat[0] / 18, 1),
                      "diff": nat[0] - nat_prev[0] if nat_prev else None} if nat else None,
+        "yoy": {**yoy, "store": last_year["全国"][0], "deliv": last_year["全国"][1],
+                "diff": nat[0] - last_year["全国"][0]} if yoy and nat and "全国" in last_year else None,
         "trend": trend,
         "trend_max": max(t["store"] for t in trend), "trend_min": min(t["store"] for t in trend),
         **_pub(db, "file", day),
@@ -166,6 +237,11 @@ def fill(obj, k):
         "{K_DEAR_PREF}": k["dear"][0]["pref"], "{K_DEAR}": f"{k['dear'][0]['store']:,}",
         "{K_D75}": f"{round(diff * 7.5, -1):,.0f}", "{K_D10}": f"{diff * 10:,}", "{K_D15}": f"{diff * 15:,}",
     }
+    if k.get("yoy"):  # 去年の同じ時期（{K_YOY} は「+395」のように符号つき）
+        y = k["yoy"]
+        yd = datetime.strptime(y["day"], "%Y-%m-%d")
+        tokens.update({"{K_YOY_DAY}": f"{yd.year}年{yd.month}月{yd.day}日", "{K_YOY_STORE}": f"{y['store']:,}",
+                       "{K_YOY}": f"{y['diff']:+,}"})
     text = json.dumps(obj, ensure_ascii=False)
     for key, value in tokens.items():
         text = text.replace(key, value)
@@ -179,14 +255,17 @@ def gas_summary(db):
         return None
     day, cur = weeks[-1]
     prev = weeks[-2][1] if len(weeks) >= 2 else {}
+    yoy, last_year = _year_ago(dict(weeks), day)
     rows = []
     for p in PREFS:
         if p not in cur:
             continue
         reg, hi, diesel = cur[p]
         before = prev.get(p)
+        ago = last_year.get(p)
         rows.append({"pref": p, "reg": reg, "hi": hi, "diesel": diesel,
-                     "diff": round(reg - before[0], 1) if before else None})
+                     "diff": round(reg - before[0], 1) if before else None,
+                     "yoy": round(reg - ago[0], 1) if ago else None})
     by_price = sorted(rows, key=lambda r: r["reg"])
     for n, r in enumerate(by_price, 1):
         r["rank"] = n
@@ -200,6 +279,8 @@ def gas_summary(db):
         "regions": [(name, rows[a:b]) for name, a, b in REGIONS],
         "national": {"reg": nat[0], "hi": nat[1], "diesel": nat[2],
                      "diff": round(nat[0] - nat_prev[0], 1) if nat_prev else None} if nat else None,
+        "yoy": {**yoy, "reg": last_year["全国"][0], "diff": round(nat[0] - last_year["全国"][0], 1)}
+        if yoy and nat and "全国" in last_year else None,
         "trend": trend,
         "trend_max": max(t["reg"] for t in trend), "trend_min": min(t["reg"] for t in trend),
         **_pub(db, "gas_file", day),

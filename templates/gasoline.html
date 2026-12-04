@@ -26,6 +26,7 @@
     <p class="answer-label">今週の全国平均（レギュラー）</p>
     <p class="kero-big">1L {{ "%.1f"|format(g.national.reg) }}円<span>ハイオク {{ "%.1f"|format(g.national.hi) }}円 ／ 軽油 {{ "%.1f"|format(g.national.diesel) }}円</span></p>
     <p>{% if g.national.diff %}前の週より<strong>{{ "%+.1f"|format(g.national.diff) }}円</strong>。{% elif g.national.diff == 0 %}前の週と同じ値段です。{% endif %}いちばん安いのは<strong>{{ g.cheap[0].pref }}（{{ "%.1f"|format(g.cheap[0].reg) }}円）</strong>、いちばん高いのは<strong>{{ g.dear[0].pref }}（{{ "%.1f"|format(g.dear[0].reg) }}円）</strong>。40L満タンにすると、<strong>{{ "{:,}".format(((g.dear[0].reg - g.cheap[0].reg) * 40)|round|int) }}円</strong>の差になります。</p>
+    {% if g.yoy %}<p>去年の同じころ（{{ g.yoy.day_jp }}調査）は1L {{ "%.1f"|format(g.yoy.reg) }}円でした。<strong>1年で{{ "%.1f"|format(g.yoy.diff|abs) }}円{{ "高く" if g.yoy.diff > 0 else "安く" }}</strong>なっています。</p>{% endif %}
   </div>
 
   <h2>あなたの県はいくら？</h2>
@@ -91,6 +92,7 @@
     out.innerHTML = "<p class=\"kero-big\">レギュラー 1L " + r.reg.toFixed(1) + "円<span>ハイオク " + r.hi.toFixed(1) + "円 ／ 軽油 " + r.diesel.toFixed(1) + "円</span></p>" +
       "<p>全国で安いほうから <strong>" + r.rank + "位</strong>（47都道府県中）</p>" +
       "<p>全国平均より <strong>" + (gap > 0 ? "+" : "") + gap.toFixed(1) + "円</strong>" + (r.diff != null ? "、前の週より " + (r.diff > 0 ? "+" : "") + r.diff.toFixed(1) + "円" : "") + "</p>" +
+      (r.yoy != null ? "<p>去年の同じころより <strong>" + (r.yoy > 0 ? "+" : "") + r.yoy.toFixed(1) + "円</strong></p>" : "") +
       "<p class=\"kero-month\">40L満タンで <strong>約" + yen(r.reg * 40) + "</strong>（レギュラー）</p>";
     var o = other.filter(function (x) { return x.pref === r.pref; })[0];
     if (o) out.innerHTML += "<p class=\"fuel-other\">" + r.pref + "の灯油：店頭18L <strong>" + o.store.toLocaleString("ja-JP") + "円</strong>（<a href=\"" + otherUrl + "\">灯油価格の一覧</a>）</p>";
