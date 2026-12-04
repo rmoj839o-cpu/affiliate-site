@@ -11,6 +11,7 @@
 | [03-kyodaku-sho.md](03-kyodaku-sho.md) | 商品データ提供・AI利用に関する許諾書（たたき台） |
 | [04-keiyaku-sho.md](04-keiyaku-sho.md) | 試験掲載・成果報酬契約書（たたき台） |
 | [05-seika-keisoku.md](05-seika-keisoku.md) | 成果計測の設計（6指標・注文照合・個人情報） |
+| [09-ai-kensaku-shuueki-keikaku.md](09-ai-kensaku-shuueki-keikaku.md) | AI検索からの集客と成果報酬：ASP調査・改善計画・GA4での計測・30日計画 |
 | [08-platform-chousa.md](08-platform-chousa.md) | ChatGPT・Claude への接続ルートと収益化の可能性（公式資料調査）|
 | [06-kaihatsu-list.md](06-kaihatsu-list.md) | 追加開発一覧（**現在は開発停止中**。広告表示・アクセス制限・回数制限を含む） |
 | [07-hanbaiten-kouho.md](07-hanbaiten-kouho.md) | 最初の協力販売店の候補調査 |
