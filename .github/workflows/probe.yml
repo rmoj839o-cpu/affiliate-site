@@ -1,0 +1,25 @@
+name: probe-pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch pages
+        run: |
+          mkdir out && cd out
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+          B=https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl007
+          curl -sSL -m 60 -A "$UA" "$B/results.html" -o results.html || true
+          grep -oE 'href="[^"]+\.(xlsx|xls|csv|pdf)"' results.html | sort -u > links.txt || true
+          for f in 251203 251204 251126 251210; do curl -sSL -m 60 -A "$UA" "$B/xlsx/$f.xlsx" -o "$f.xlsx" -w "$f %{http_code} %{size_download} %{content_type}\n" >> status.txt || echo "$f FAIL" >> status.txt; done
+          find . -name "*.xlsx" -size -5k -delete
+      - name: Push to probe-out branch
+        run: |
+          cd out
+          git init -q -b probe-out
+          git config user.name probe; git config user.email probe@example.com
+          git add -A; git commit -qm probe
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-out
