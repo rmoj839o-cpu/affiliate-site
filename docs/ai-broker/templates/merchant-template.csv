@@ -1,0 +1,2 @@
+﻿店舗ID,店舗名,運営会社名,店舗URL,特定商取引法の表示URL,紹介コード,照合方式,掲載許諾ID,許諾取得日,許諾範囲,許諾の有効期限,データ更新の頻度
+sample-shop-a,サンプル商店A（架空）,サンプル株式会社（架空）,https://example.com/shop-a/,https://example.com/shop-a/tokushoho,HKD-A7Q2,A,LIC-2026-001,2026-12-10,サイト掲載; AI向けAPI提供; 加工(送料込み計算・要約),2027-01-09,週1回

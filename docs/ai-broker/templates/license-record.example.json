@@ -1,0 +1,26 @@
+{
+ "_comment": "許諾の記録の形（例・架空）。実物は公開リポジトリに入れず、非公開の場所に保存する。",
+ "license_id": "LIC-2026-001",
+ "merchant_id": "sample-shop-a",
+ "merchant_legal_name": "サンプル株式会社（架空）",
+ "status": "active",
+ "granted_at": "2026-12-10",
+ "valid_from": "2026-12-10",
+ "valid_until": "2027-01-09",
+ "scope": {
+  "site_display": true,
+  "api_for_ai": true,
+  "transform": ["shipping_total", "normalize", "summarize"],
+  "images": true,
+  "ai_training_allowed": "unspecified"
+ },
+ "documents": [
+  {"type": "license_agreement", "file": "〔非公開フォルダ〕/LIC-2026-001_kyodaku.pdf", "sha256": "〔ファイルのハッシュ値〕", "signed_at": "2026-12-10", "method": "電子署名サービス／メール合意 等"},
+  {"type": "trial_contract", "file": "〔非公開フォルダ〕/LIC-2026-001_keiyaku.pdf", "sha256": "〔ファイルのハッシュ値〕", "signed_at": "2026-12-10", "method": "〔〕"}
+ ],
+ "contact": {"_comment": "担当者名・連絡先は非公開の場所だけに保存", "ref": "〔非公開の連絡先台帳のID〕"},
+ "history": [
+  {"at": "2026-12-10T10:00:00+09:00", "event": "granted", "note": "試験掲載30日"},
+  {"at": null, "event": "revoked", "note": "撤回されたらここに記録し、3営業日以内に掲載停止"}
+ ]
+}
