@@ -83,5 +83,5 @@
 ## 7. これから起きると分かっている404（参考。季節もの）
 
 - 表示する月を決めたカテゴリ（config の months）は、その月以外はランキングも条件別ページも作らない。カテゴリに結びついた「答え」の記事も作らない（`build.py` の `active_categories` と、answers を表示中のカテゴリに絞る処理）。
-- 1月（日本時間）の最初の作り直しから、`osechi-for-one`（9〜12月）と `toshikoshi-soba`（10〜12月）が休みになり、次のページが404になる見込み：`/osechi-for-one/`、`/osechi-for-one/under-8000/`、`/toshikoshi-soba/`、おせちの答えの記事2本（`answers/hitori-osechi-erabikata.json`、`answers/osechi-yoyaku-itsumade.json`）。記事・コラムの本文で、これらへの固定リンクがあるのは、そのおせちの答えの記事2本だけ（main のファイルを検索）。メニューなど自動のリンクは表示中のカテゴリだけから作るので消える見込み（未確認）。
+- 1月（日本時間）の最初の作り直しから、`osechi-for-one`（9〜12月）と `toshikoshi-soba`（10〜12月）が休みになり、次のページが404になる見込み：`/osechi-for-one/`、`/osechi-for-one/under-8000/`、`/toshikoshi-soba/`、`/toshikoshi-soba/under-2000/`、おせちの答えの記事2本（`answers/hitori-osechi-erabikata.json`、`answers/osechi-yoyaku-itsumade.json`）。記事・コラムの本文で、これらへの固定リンクがあるのは、そのおせちの答えの記事2本だけ（main のファイルを検索）。メニューなど自動のリンクは表示中のカテゴリだけから作るので消える見込み（未確認）。
 - 10/20〜12/4 には、季節外で休みになったカテゴリはなかった（どれも10月から表示）。**これは意図どおりの404で、問題とは判断しない。**記録として残すだけ。
