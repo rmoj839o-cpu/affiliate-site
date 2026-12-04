@@ -11,7 +11,7 @@ jobs:
         run: |
           mkdir out && cd out
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
-          get() { curl -sSL -m 60 -A "$UA" -H "Accept-Language: ja" "$2" -o "$1.raw" -w "$1 %{http_code} %{size_download} %{url_effective}\n" >> status.txt; }
+          get() { curl -sSL -m 60 -A "$UA" -H "Accept-Language: ja" "$2" -o "$1.raw" -w "$1 %{http_code} %{size_download} %{url_effective}\n" >> status.txt || echo "$1 FAIL" >> status.txt; }
           get selectra_kero https://selectra.jp/energy/kerosene
           get selectra_gas https://selectra.jp/energy/gasoline
           get selectra_top https://selectra.jp/energy
