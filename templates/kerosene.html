@@ -67,6 +67,8 @@
 
   <h2>配達は店頭より、全国平均で{{ "{:,}".format(k.national.deliv - k.national.store) }}円高い</h2>
   <p>18Lを1回配達してもらうと、自分で買いに行くより全国平均で{{ "{:,}".format(k.national.deliv - k.national.store) }}円高くなります。ひと冬に10回買うなら、{{ "{:,}".format((k.national.deliv - k.national.store) * 10) }}円ほどの差です。重いポリタンクを運ぶ手間と、どちらを取るかですね。</p>
+{% with hojo_h = "灯油の補助金は、12月から少しずつ小さくなる", hojo_note = "12月の1か月で基準価格は5円上がるので、原油の値段が変わらなければ、補助は1Lあたり5円くらい小さくなります（灯油18Lで約90円分）。" %}{% include "_hojo.html" %}{% endwith %}
+
   <p>灯油を安く買うコツや、ポリタンクの選び方は<a href="{{ base }}/guide/touyu-yasuku-kau/">灯油を安く買う方法</a>にまとめています。石油ファンヒーターで1か月いくらになるかは<a href="{{ base }}/guide/sekiyu-fan-heater-touyudai/">灯油代の早見表</a>で計算できます。</p>
 
   {% if gas %}<p>ガソリンの値段は<a href="{{ base }}/guide/gasoline-kakaku/">都道府県別のガソリン価格</a>（今週のレギュラー全国平均は1L {{ "%.1f"|format(gas.national.reg) }}円）でまとめています。</p>{% endif %}
