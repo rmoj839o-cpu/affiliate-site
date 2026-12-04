@@ -17,7 +17,7 @@ from urllib.parse import urlparse
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup, escape
 
-from . import kerosene, links, osechi, power, prices, rakuten, rank, social, writer
+from . import api, kerosene, links, osechi, power, prices, rakuten, rank, social, writer
 from .writer import JST
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -419,6 +419,8 @@ def main():
         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding="utf-8")
     robots = "User-agent: *\nDisallow: /\n" if args.demo else f"User-agent: *\nAllow: /\nSitemap: {site['url']}/sitemap.xml\n"
     (DIST / "robots.txt").write_text(robots, encoding="utf-8")
+    # AI・プログラム向けの公開データ（燃料価格のJSONと llms.txt）。サイトマップには入れない
+    api.write(DIST, site, kero_db, kero, gas)
     (DIST / ".nojekyll").write_text("")
     # IndexNow：今日書いた・育てた記事を、公開のあとで Bing などに知らせる（送るのは workflow の最後）
     key = bcfg.get("indexnow_key")

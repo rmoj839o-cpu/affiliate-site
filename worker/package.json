@@ -1,0 +1,12 @@
+{
+  "name": "hitorigurashi-product-api",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AI向け商品検索APIの試作（架空データ・読み取り専用・未公開）",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "serve": "node src/local-server.js"
+  },
+  "engines": { "node": ">=20" }
+}

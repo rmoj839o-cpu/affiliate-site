@@ -1,0 +1,65 @@
+{
+ "notice": "すべて架空のテストデータです。実在の商品・メーカー・販売店ではありません。URLは例示用ドメイン（example.com）です。",
+ "feeds": [
+  {
+   "feed_version": "1.0",
+   "merchant": {"id": "sample-shop-a", "name": "サンプル商店A（架空）", "url": "https://example.com/shop-a/"},
+   "license": {"status": "sample", "note": "架空データ。販売店からの利用許諾データではありません"},
+   "updated_at": "2026-12-04T09:00:00+09:00",
+   "products": [
+    {"sku": "PH-160", "name": "デスク下パネルヒーター 3面折りたたみ 160W", "category": "desk-panel-heater", "brand": "サンプル電機",
+     "price": 4980, "shipping": {"fee": 660, "free_over": 5000, "regional_fees": {"01": 1320, "47": 1650}},
+     "ships_to": "ALL", "stock": {"status": "in_stock", "quantity": 24}, "delivery_days": {"min": 1, "max": 3},
+     "specs": {"power_w": 160}, "url": "https://example.com/shop-a/ph-160", "updated_at": "2026-12-04T09:00:00+09:00"},
+    {"sku": "PH-200W", "name": "デスク下パネルヒーター 4面ワイド タイマー付き 200W", "category": "desk-panel-heater", "brand": "サンプル電機",
+     "price": 6980, "shipping": {"fee": 660, "free_over": 5000, "regional_fees": {"01": 1320, "47": 1650}},
+     "ships_to": "ALL", "stock": {"status": "low_stock", "quantity": 3}, "delivery_days": {"min": 1, "max": 3},
+     "specs": {"power_w": 200, "timer": true}, "url": "https://example.com/shop-a/ph-200w", "updated_at": "2026-12-04T09:00:00+09:00"},
+    {"sku": "EB-50", "name": "電気ひざ掛け毛布 洗える 50W", "category": "electric-blanket", "brand": "あたたかテスト",
+     "price": 2980, "shipping": {"fee": 550, "free_over": 3980, "regional_fees": {"01": 1100, "47": 1100}},
+     "ships_to": "ALL", "stock": {"status": "in_stock", "quantity": 80}, "delivery_days": {"min": 2, "max": 4},
+     "specs": {"power_w": 50, "washable": true}, "url": "https://example.com/shop-a/eb-50", "updated_at": "2026-12-04T09:00:00+09:00"}
+   ]
+  },
+  {
+   "feed_version": "1.0",
+   "merchant": {"id": "sample-shop-b", "name": "サンプル家電B（架空）", "url": "https://example.com/shop-b/"},
+   "license": {"status": "sample", "note": "架空データ。販売店からの利用許諾データではありません"},
+   "updated_at": "2026-12-03T18:00:00+09:00",
+   "products": [
+    {"sku": "B-PH01", "name": "パネルヒーター 1枚タイプ 足元用", "category": "desk-panel-heater", "brand": "テストホーム",
+     "price": 3480, "shipping": {"fee": 0},
+     "ships_to": ["08", "09", "10", "11", "12", "13", "14"], "stock": {"status": "in_stock", "quantity": 10}, "delivery_days": {"min": 1, "max": 2},
+     "specs": {}, "url": "https://example.com/shop-b/ph01", "updated_at": "2026-12-03T18:00:00+09:00"},
+    {"sku": "B-CH600", "name": "小型セラミックヒーター 人感センサー 600W/1200W", "category": "small-ceramic-heater", "brand": "テストホーム",
+     "price": 5480, "shipping": {"fee": 0},
+     "ships_to": ["08", "09", "10", "11", "12", "13", "14"], "stock": {"status": "out_of_stock", "quantity": 0}, "delivery_days": {"min": 1, "max": 2},
+     "specs": {"power_w": 1200}, "url": "https://example.com/shop-b/ch600", "updated_at": "2026-12-03T18:00:00+09:00"},
+    {"sku": "B-KM01", "name": "着る毛布 ルームウェア フリーサイズ", "category": "kiru-moufu", "brand": "テストホーム",
+     "price": 3980, "shipping": {"fee": 0},
+     "ships_to": ["08", "09", "10", "11", "12", "13", "14"], "stock": {"status": "in_stock", "quantity": 40}, "delivery_days": {"min": 1, "max": 2},
+     "specs": {}, "url": "https://example.com/shop-b/km01", "updated_at": "2026-12-03T18:00:00+09:00"}
+   ]
+  },
+  {
+   "feed_version": "1.0",
+   "merchant": {"id": "sample-shop-c", "name": "サンプル暮らしC（架空）", "url": "https://example.com/shop-c/"},
+   "license": {"status": "sample", "note": "架空データ。販売店からの利用許諾データではありません"},
+   "updated_at": "2026-12-02T12:00:00+09:00",
+   "products": [
+    {"sku": "C-EB75", "name": "電気毛布 敷き掛け兼用 ダニ退治 75W", "category": "electric-blanket", "brand": "ぬくぬくラボ",
+     "price": 3980, "shipping": {"fee": 880, "regional_fees": {"01": 1540, "47": 2200}},
+     "ships_to": "ALL", "stock": {"status": "in_stock", "quantity": 15}, "delivery_days": {"min": 3, "max": 6},
+     "specs": {"power_w": 75}, "url": "https://example.com/shop-c/eb75", "updated_at": "2026-12-02T12:00:00+09:00"},
+    {"sku": "C-CH-S", "name": "セラミックヒーター 小型 脱衣所用 600W", "category": "small-ceramic-heater", "brand": "ぬくぬくラボ",
+     "price": 2980, "shipping": {"fee": 880, "regional_fees": {"01": 1540, "47": 2200}},
+     "ships_to": "ALL", "stock": {"status": "preorder", "quantity": 0}, "delivery_days": {"min": 10, "max": 14},
+     "specs": {"power_w": 600}, "url": "https://example.com/shop-c/ch-s", "updated_at": "2026-12-02T12:00:00+09:00"},
+    {"sku": "C-PH-TALL", "name": "デスク下パネルヒーター 高さ60cm 立ち作業対応 180W", "category": "desk-panel-heater", "brand": "ぬくぬくラボ",
+     "price": 5980, "shipping": {"fee": 880, "regional_fees": {"01": 1540}},
+     "ships_to": "ALL", "stock": {"status": "in_stock", "quantity": 6}, "delivery_days": {"min": 3, "max": 6},
+     "specs": {"power_w": 180}, "url": "https://example.com/shop-c/ph-tall", "updated_at": "2026-12-02T12:00:00+09:00"}
+   ]
+  }
+ ]
+}

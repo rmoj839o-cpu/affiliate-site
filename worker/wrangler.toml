@@ -1,0 +1,4 @@
+# Cloudflare Workers の設定（試作。まだ公開していない。公開は管理人の許可を得てから）
+name = "hitorigurashi-product-api"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
