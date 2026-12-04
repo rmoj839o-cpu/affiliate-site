@@ -392,6 +392,44 @@ def main():
                       "- G1 の簡易ページは canonical が元のランキングを指すため、期間Bでは**表示が元のランキングのURLにまとめられている可能性**がある（Google の判断しだい）。",
                       "- G3-B は11/1〜11/8 公開で、期間A（11/1〜11/9）に検索に出られた日数が G2・G3-A より短い。下の「公開日と表示日数」も見る。",
                       "- **ガイドの有無で差があっても、公開日・季節・内部リンクなども違うので、因果関係とは扱わない**（[category-attributes.md](category-attributes.md)）。", ""]
+                # 1-2c noindex 対象（G1・G4）と、検索の対象に残したページを分ける（最優先の確認 2・3）
+                def side(path):
+                    g = group_of(path)
+                    if g and (g.startswith("G1") or g.startswith("G4")):
+                        return "noindex", "G1" if g.startswith("G1") else "G4（11/13 noindex。G4後・表に無い条件別を含む）"
+                    return "残した", g or "群なし（トップ・記事・コラム・燃料・ツールなど）"
+                sb = defaultdict(lambda: {"A": [], "B": [], "n": 0, "up": 0, "down": 0})
+                for tp, path, va, vb in perpage:
+                    for key in (side(path), (side(path)[0], "小計")):
+                        x = sb[key]
+                        x["A"].append((va.get("impressions"), va.get("position"), va.get("clicks")))
+                        x["B"].append((vb.get("impressions"), vb.get("position"), vb.get("clicks")))
+                        x["n"] += 1
+                        da, db = va.get("impressions") or 0, vb.get("impressions") or 0
+                        x["up"] += db > da
+                        x["down"] += db < da
+                order = {"noindex": ["G1", "G4（11/13 noindex。G4後・表に無い条件別を含む）", "小計"],
+                         "残した": ["G2", "G3-A", "G3-B", "残し", "群なし（トップ・記事・コラム・燃料・ツールなど）", "小計"]}
+                rows2 = []
+                for s_, names in order.items():
+                    for name in names:
+                        if (s_, name) not in sb:
+                            continue
+                        x = sb[(s_, name)]
+                        ia, _, qa = agg(x["A"])
+                        ib, _, qb = agg(x["B"])
+                        share = (ia - ib) / (allA - allB) * 100 if allA != allB else None
+                        label = ("**noindex 対象 小計**" if s_ == "noindex" else "**検索の対象に残したページ 小計**") if name == "小計" else name
+                        rows2.append([label, x["n"], f0(ia), f0(ib), pct(ia, ib), "—" if share is None else f"{share:.0f}%",
+                                      f1(qa), f1(qb), f"{x['down']}／{x['up']}"])
+                rows2.append(["**合計（ページ別）**", len(perpage), f0(allA), f0(allB), pct(allA, allB), "100%" if allA != allB else "—", "", "", ""])
+                L += ["### 1-2c. noindex 対象のページ と 検索の対象に残したページ（分けて見る）", "",
+                      md_table(["区分", "データに出たURL", "A 表示", "B 表示", "増減", "全体の減少のうち", "A 平均順位", "B 平均順位", "減ったURL／増えたURL"], rows2), "",
+                      "- **noindex 対象**＝G1（11/10 簡易ページ）と G4（11/13 noindex の条件別）。検索に残している3ページ（残し）は含まない。",
+                      "- 「全体の減少のうち」は、noindex 対象の減少が、ページ別の合計の減少のどれだけに当たるかの**目安**。noindex が原因だとは断定しない（同じ時期にコアアップデートがあった）。",
+                      "- 検索の対象に残したページも減っているなら、noindex だけでは説明できない部分がある。平均順位の変化も合わせて見る。",
+                      "- G1 の簡易ページは canonical が元のランキングを指すため、表示がランキング側（残した側）に移っている可能性がある。",
+                      "- ページ別の合計は、匿名化された検索語句の分も含むが、グラフの合計とは一致しないことがある（1-1 を見る）。", ""]
                 # 公開日と、期間Aに表示があった日数（日別×ページのデータがないので、期間Aの表示回数を公開後の日数で割った目安）
                 if groups:
                     cr = []
