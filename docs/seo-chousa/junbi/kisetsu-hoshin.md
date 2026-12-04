@@ -18,10 +18,10 @@
 | `/osechi-for-one/`、`/osechi-for-one/under-8000/` | ランキング・条件別 | 9〜12月 |
 | `answers/hitori-osechi-erabikata.json`（一人用おせちの選び方） | 答えの記事 | おせちのカテゴリに従う |
 | `answers/osechi-yoyaku-itsumade.json`（いつまでに予約する？） | 答えの記事 | おせちのカテゴリに従う |
-| `/toshikoshi-soba/` | ランキング（選び方ガイドあり） | 10〜12月 |
+| `/toshikoshi-soba/`、`/toshikoshi-soba/under-2000/` | ランキング（選び方ガイドあり）・条件別 | 10〜12月 |
 
 - **記事2本は、どちらもおせちの記事**。年越しそばには答えの記事はなく、ランキング（とその中の選び方ガイド）だけ。
-- 年越しそばのランキングに条件別ページはない（config の bands なし。12/4 時点）。
+- 年越しそばの条件別ページは `under-2000` の1つ（12/4 は通常のページ・noindex）。
 
 ## 記事2本の中身の確認（読んだだけ）
 
