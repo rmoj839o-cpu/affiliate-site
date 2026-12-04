@@ -14,7 +14,8 @@ random.seed(1)
 
 PAGES = ["/", "/desk-panel-heater/", "/electric-blanket/", "/kerosene-fan-heater/", "/desk-humidifier/popular/",
          "/single-microwave/under-15000/", "/guide/touyu-kakaku/", "/guide/gasoline-kakaku/", "/guide/denkidai-keisan/",
-         "/guide/denki-moufu-denkidai/", "/guide/touyu-18l-nannichi/", "/column/dyson-hp03/"]
+         "/guide/denki-moufu-denkidai/", "/guide/touyu-18l-nannichi/", "/column/dyson-hp03/",
+         "/kiru-moufu/under-5000/", "/bousai-set/", "/small-washer/popular/"]
 QUERIES = ["灯油 価格", "パネルヒーター 電気代", "電気毛布 電気代", "石油ファンヒーター おすすめ", "灯油 18l 何日"]
 
 
@@ -58,9 +59,10 @@ def main():
         "フィルタ.csv": [["フィルタ", "値"], ["検索タイプ", "ウェブ"], ["ページ", "カスタム（正規表現）: /(under-[0-9]+|popular)/$"]],
     })
     out = OUT / "report.md"
-    subprocess.run([sys.executable, "-I", str(HERE / "analyze_gsc.py"), "--in", str(inp), "--out", str(out), "--exclude-after", "2026-12-02"], check=True)
+    subprocess.run([sys.executable, "-I", str(HERE / "analyze_gsc.py"), "--in", str(inp), "--out", str(out), "--exclude-after", "2026-12-02",
+                    "--groups", str(HERE / "url-groups.csv")], check=True)
     text = out.read_text(encoding="utf-8")
-    for must in ("1-2. ページの種類別", "条件別", "燃料価格", "1-5. 検索語句", "2. 日別の推移", "条件別の割合", "1-4. 代表5ページの候補"):
+    for must in ("1-2. ページの種類別", "条件別", "燃料価格", "1-5. 検索語句", "2. 日別の推移", "条件別の割合", "1-4. 代表5ページの候補", "1-2b. 群ごと", "G1", "G3"):
         assert must in text, f"レポートに「{must}」がない"
     assert "12/03" not in text.split("## 2.")[1].split("## 3.")[0], "確定前として外した日が残っている"
     print("OK：ダミーデータで集計できた →", out)

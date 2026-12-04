@@ -213,6 +213,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--exclude-after", default=None, help="この日より後の日別データを外す（確定前の日）")
     ap.add_argument("--snapshot", default=None)
+    ap.add_argument("--groups", default=None, help="url-groups.csv（G1〜G4 の分類）")
     a = ap.parse_args()
     cutoff = dt.date.fromisoformat(a.exclude_after) if a.exclude_after else None
     kept = set(KEPT_SUBPAGES)
@@ -220,6 +221,21 @@ def main():
         with open(a.snapshot, encoding="utf-8-sig") as fh:
             snap = list(csv.DictReader(fh))
         kept = {r["path"] for r in snap if r["type"] == "条件別" and r["noindex"] == "False" and r["status"] == "200"}
+    groups = {}
+    if a.groups:
+        with open(a.groups, encoding="utf-8-sig") as fh:
+            for r in csv.DictReader(fh):
+                groups[r["url"]] = r
+
+    def group_of(path):
+        """G1〜G4 の群。表に無い条件別ページは G4 とみなす（注意書きを出す）。"""
+        r = groups.get(path)
+        if r:
+            g = r["group"]
+            return (g + ("（親G2）" if r["parent_group"] == "G2" else "（親G3）")) if g.startswith("G4") else g
+        if re.search(r"/(under-\d+|popular)/$", path):
+            return "G4?（表に無い条件別）"
+        return None
 
     tables = [Table(s, f, r) for s, f, r in iter_sources(Path(a.inp))]
     L = ["# Search Console データの集計（自動）", "",
@@ -310,6 +326,34 @@ def main():
                   md_table(["種類", "ページ数", "A 表示", "A の割合", "B 表示", "増減", "A 平均順位", "B 平均順位", "A クリック", "B クリック"], rows), "",
                   "- 平均順位は、ページごとの順位を表示回数で重みづけした平均（Search Console の全体の平均順位とは計算が違う）。",
                   "- 「条件別」の A の割合が、11/10・11/13 に検索から外した条件別ページの寄与の目安。", ""]
+
+            # 1-2b 群ごと（G1〜G4）
+            if groups:
+                gb = defaultdict(lambda: {"A": [], "B": [], "n": 0, "nA": 0})
+                for tp, path, va, vb in perpage:
+                    g = group_of(path)
+                    if not g:
+                        continue
+                    gb[g]["A"].append((va.get("impressions"), va.get("position"), va.get("clicks")))
+                    gb[g]["B"].append((vb.get("impressions"), vb.get("position"), vb.get("clicks")))
+                    gb[g]["n"] += 1
+                    gb[g]["nA"] += 1 if va.get("impressions") else 0
+                allA = sum(agg(v["A"])[0] for v in bytype.values())
+                allB = sum(agg(v["B"])[0] for v in bytype.values())
+                rows = []
+                for g in sorted(gb):
+                    ia, _, pa = agg(gb[g]["A"])
+                    ib, _, pb = agg(gb[g]["B"])
+                    share = (ia - ib) / (allA - allB) * 100 if allA != allB else None
+                    rows.append([g, gb[g]["n"], gb[g]["nA"], f0(ia), f"{ia / allA * 100:.0f}%" if allA else "—", f0(ib), pct(ia, ib),
+                                 f1(pa), f1(pb), "—" if share is None else f"{share:.0f}%"])
+                L += ["### 1-2b. 群ごと（G1：11/10 noindex、G2：以前からの21カテゴリ、G3：10/28〜11/9追加の29カテゴリ、G4：11/13 noindex）", "",
+                      md_table(["群", "データに出たURL", "うちAに表示", "A 表示", "A の割合", "B 表示", "増減", "A 平均順位", "B 平均順位", "全体の減少のうち"], rows), "",
+                      "- 「全体の減少のうち」＝その群の減少（A−B）÷ ページ別の合計の減少（A−B）。ページ単位の数字なので**目安**。",
+                      "- 期間A（11/1〜11/9）は、G1・G4 の noindex より前。期間Bは後。変更の前後をくわしく見るには日別（第2便）を使う。",
+                      "- G4（親G2）／G4（親G3）は、親のランキングが以前からのカテゴリか、新しく追加したカテゴリか。", ""]
+                if any(g.startswith("G4?") for g in gb):
+                    warnings.append("url-groups.csv に無い条件別ページがデータにある（G4? として数えた）。")
 
             # 1-3 減ったページ
             def loss(x):
@@ -407,7 +451,17 @@ def main():
             day = parse_date(k)
             if day and (not cutoff or day <= cutoff):
                 s[day] = v
-        name = "条件別ページだけ（③）" if has_page_filter(src) else "サイト全体（②）"
+        ftxt = " ".join(" ".join(r) for r in by_src[src]["filter"].rows) if "filter" in by_src[src] else ""
+        if "kiru-moufu/under-5000" in ftxt:
+            name = "G1（第2便）"
+        elif "bousai-radio" in ftxt:
+            name = "G3（第2便）"
+        elif "camp-wood-stove" in ftxt:
+            name = "G2（第2便）"
+        elif "single-microwave/under-15000" in ftxt and "hair-dryer" in ftxt:
+            name = "残した3ページ（第2便）"
+        else:
+            name = "条件別ページだけ（③）" if has_page_filter(src) else "サイト全体（②）"
         if name in series:
             name += f"（{src}）"
         series[name] = s
@@ -435,6 +489,20 @@ def main():
             rows.append(r)
         L += ["◀ は 11/8〜11/15（詳しく見る期間）。出来事の日付は太平洋時間に直したもの。", "", md_table(hdr, rows), "",
               "- 条件別の割合は、ページで絞り込んだ数字（ページ単位）÷全体（サイト単位）なので**目安**。", ""]
+        # 変更の前後（日別の各系列）
+        wins = [("11/3〜11/9（変更前）", dt.date(2026, 11, 3), dt.date(2026, 11, 9)),
+                ("11/10〜11/12（G1後・G4前）", dt.date(2026, 11, 10), dt.date(2026, 11, 12)),
+                ("11/13〜11/19（G4後）", dt.date(2026, 11, 13), dt.date(2026, 11, 19)),
+                ("11/25〜（アップデート後）", dt.date(2026, 11, 25), dt.date(2030, 1, 1))]
+
+        def wmean(s, d0, d1, m):
+            v = [s[d].get(m) for d in s if d0 <= d <= d1 and s[d].get(m) is not None]
+            return sum(v) / len(v) if v else None
+        L += ["**変更の前後（1日あたりの平均。日付は太平洋時間）**", "",
+              md_table(["系列"] + [w[0] + " 表示" for w in wins] + [w[0] + " 順位" for w in wins],
+                       [[n] + [f1(wmean(series[n], x, y, "impressions")) for _, x, y in wins] +
+                        [f1(wmean(series[n], x, y, "position")) for _, x, y in wins] for n in names]), "",
+              "- G1 の変更は太平洋時間 11/9 15:56、G4 の変更は 11/12 20:10。コアアップデートは 11/10 10:06〜11/24 6:03。**G1 の変更とアップデート開始は1日違いなので、日別だけでは分けにくい**。", ""]
         if total_name:
             s = series[total_name]
 
@@ -459,6 +527,13 @@ def main():
         L += ["（インデックス登録のエクスポートは見つからない。スクショは人が確認する）", ""]
     for t in idx:
         L += [f"**{t.source}/{t.filename}**", "", md_table(t.header, t.rows[:40]), ""]
+        urls = [c.strip() for r in t.rows for c in r if c.strip().startswith("http")]
+        if urls and groups:
+            cnt = defaultdict(int)
+            for u in urls:
+                cnt[group_of(page_type(u)[1]) or page_type(u)[0]] += 1
+            L += [f"このファイルのURLを群・種類で数えたもの（例のURLは最大1,000件のため、全部ではないことがある）：", "",
+                  md_table(["群・種類", "URL数"], sorted(cnt.items())), ""]
 
     # ---------- 4. 注意 ----------
     L += ["## 4. 注意（自動で見つけたもの）", ""]
