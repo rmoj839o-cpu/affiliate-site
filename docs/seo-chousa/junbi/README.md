@@ -17,6 +17,7 @@
 | [category_attributes.py](category_attributes.py) / [category-attributes.md](category-attributes.md) | カテゴリごとの「ガイドの有無以外の違い」（公開日・季節・文字数・内部リンク・レビュー件数など）|
 | [url_state_history.py](url_state_history.py) / [url-state.md](url-state.md) | GitHub Actions のログ（公開できたビルド274回）から、条件別ページのURLがビルドごとに通常・簡易・404のどれだったかを再現（詳しい表は out/ に出る）|
 | [url-antei-an.md](url-antei-an.md) | 条件別ページのURLを安定させる場合の最小限の改修案（**案だけ。実施していない**）|
+| [kisetsu-hoshin.md](kisetsu-hoshin.md) | 管理人の方針（12/4）と、1月に消える予定のおせち・年越しそばのページの確認メモ |
 | [url-henka.md](url-henka.md) | 条件別ページの出入り（作られたり、なくなったりしたURL）と、404 の `kerosene-stove/under-20000` の経緯 |
 
 ## 準備でわかった事実（原因の判定ではない）
