@@ -14,10 +14,16 @@
 ^https://hitorigurashi-kaden\.net/(air-purifier|camp-wood-stove|circulator|cordless-vacuum|desk-humidifier|electric-blanket|electric-kettle|frozen-bento|futon-dryer|hitori-nabe|hot-sand-maker|kerosene-fan-heater|mikan|osechi-for-one|single-microwave|sleep-earphones|slim-mobile-battery|small-ceramic-heater|small-fridge|small-rice-cooker|toshikoshi-soba)/$
 ```
 
-## G3：10/28〜11/9 に追加した29カテゴリ（ランキング本体）（423文字）
+## G3-A：追加29カテゴリのうちガイドあり（ランキング本体）（276文字）
 
 ```
-^https://hitorigurashi-kaden\.net/(bousai-radio|bousai-set|cassette-stove|coffee-maker|dehumidifier|desk-panel-heater|emergency-toilet|foot-massager|gas-stove|hair-dryer|headlight|hijoushoku|hozonsui|kagu-tentou-boushi|kerosene-stove|kiru-moufu|led-lantern|mini-projector|portable-power|pressure-cooker|setsuden-tap|small-washer|smart-remote|sous-vide|steam-humidifier|toaster|touyu-polytank|touyu-pump|window-insulation)/$
+^https://hitorigurashi-kaden\.net/(bousai-set|cassette-stove|coffee-maker|dehumidifier|emergency-toilet|foot-massager|gas-stove|hair-dryer|hijoushoku|hozonsui|kerosene-stove|kiru-moufu|led-lantern|mini-projector|portable-power|pressure-cooker|small-washer|sous-vide|toaster)/$
+```
+
+## G3-B：追加29カテゴリのうちガイドなし（ランキング本体）（184文字）
+
+```
+^https://hitorigurashi-kaden\.net/(bousai-radio|desk-panel-heater|headlight|kagu-tentou-boushi|setsuden-tap|smart-remote|steam-humidifier|touyu-polytank|touyu-pump|window-insulation)/$
 ```
 
 ## 検索に残した条件別3ページ（84文字）

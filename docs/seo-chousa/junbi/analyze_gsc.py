@@ -174,6 +174,42 @@ def page_type(url):
 # 条件別ページのうち、検索に残している（noindex にしていない）もの。config.toml の build.keep_subpages（2026-12-04 時点）
 KEPT_SUBPAGES = {"/single-microwave/under-15000/", "/desk-panel-heater/under-5000/", "/hair-dryer/under-5000/"}
 
+def norm_url(u):
+    """同じページの書き方の違い（http/https、www、index.html、末尾の / のあるなし）をそろえる。旧URLは旧URLのまま。"""
+    u = u.strip()
+    u = re.sub(r"^http://", "https://", u)
+    u = u.replace("https://www.hitorigurashi-kaden.net", NEW)
+    u = re.sub(r"[?#].*$", "", u)
+    u = re.sub(r"/index\.html$", "/", u)
+    if not u.endswith("/") and "." not in u.rsplit("/", 1)[-1]:
+        u += "/"
+    return u
+
+
+def merge_variants(data, warnings):
+    """書き方だけ違う同じページを1つにまとめる（表示回数・クリックは足し、順位は表示回数で重みづけ）。二重に数えないため。"""
+    out, merged = {}, 0
+    for lab, rows in data.items():
+        acc = {}
+        for k, v in rows.items():
+            nk = norm_url(k)
+            if nk in acc:
+                merged += 1
+                a = acc[nk]
+                ia, ib = a.get("impressions") or 0, v.get("impressions") or 0
+                pos = [(ia, a.get("position")), (ib, v.get("position"))]
+                w = sum(i for i, p in pos if p is not None)
+                a["position"] = sum(i * p for i, p in pos if p is not None) / w if w else None
+                a["impressions"] = ia + ib
+                a["clicks"] = (a.get("clicks") or 0) + (v.get("clicks") or 0)
+            else:
+                acc[nk] = dict(v)
+        out[lab] = acc
+    if merged:
+        warnings.append(f"書き方だけ違う同じページを {merged} 件まとめた（http/www/index.html/末尾の / ）。")
+    return out
+
+
 TYPE_ORDER = ["ランキング", "条件別", "記事", "体験コラム", "燃料価格", "ツール", "トップ", "その他"]
 
 
@@ -305,7 +341,7 @@ def main():
         # 1-2 ページの種類別
         page = T.get("page")
         if page:
-            d = page.data()
+            d = merge_variants(page.data(), warnings)
             keys = set(d.get(A, {})) | set(d.get(B, {}))
             bytype = defaultdict(lambda: {"A": [], "B": [], "n": 0})
             perpage = []
@@ -347,11 +383,30 @@ def main():
                     share = (ia - ib) / (allA - allB) * 100 if allA != allB else None
                     rows.append([g, gb[g]["n"], gb[g]["nA"], f0(ia), f"{ia / allA * 100:.0f}%" if allA else "—", f0(ib), pct(ia, ib),
                                  f1(pa), f1(pb), "—" if share is None else f"{share:.0f}%"])
-                L += ["### 1-2b. 群ごと（G1：11/10 noindex、G2：以前からの21カテゴリ、G3：10/28〜11/9追加の29カテゴリ、G4：11/13 noindex）", "",
+                L += ["### 1-2b. 群ごと（G1：11/10 noindex、G2：以前からの21カテゴリ、G3-A／G3-B：10/28〜11/9追加の29カテゴリのうちガイドあり19／なし10、G4：11/13 noindex）", "",
                       md_table(["群", "データに出たURL", "うちAに表示", "A 表示", "A の割合", "B 表示", "増減", "A 平均順位", "B 平均順位", "全体の減少のうち"], rows), "",
                       "- 「全体の減少のうち」＝その群の減少（A−B）÷ ページ別の合計の減少（A−B）。ページ単位の数字なので**目安**。",
                       "- 期間A（11/1〜11/9）は、G1・G4 の noindex より前。期間Bは後。変更の前後をくわしく見るには日別（第2便）を使う。",
-                      "- G4（親G2）／G4（親G3）は、親のランキングが以前からのカテゴリか、新しく追加したカテゴリか。", ""]
+                      "- G4（親G2）／G4（親G3-A）／G4（親G3-B）は、親のランキングの群。",
+                      "- **各URLはどれか1つの群にだけ入る**（G1 と G4 は別のURL。書き方の違いはまとめ済み）。③（条件別ページ全部）と群ごとの数字は足さない。",
+                      "- G1 の簡易ページは canonical が元のランキングを指すため、期間Bでは**表示が元のランキングのURLにまとめられている可能性**がある（Google の判断しだい）。",
+                      "- G3-B は11/1〜11/8 公開で、期間A（11/1〜11/9）に検索に出られた日数が G2・G3-A より短い。下の「公開日と表示日数」も見る。",
+                      "- **ガイドの有無で差があっても、公開日・季節・内部リンクなども違うので、因果関係とは扱わない**（[category-attributes.md](category-attributes.md)）。", ""]
+                # 公開日と、期間Aに表示があった日数（日別×ページのデータがないので、期間Aの表示回数を公開後の日数で割った目安）
+                if groups:
+                    cr = []
+                    for g in ("G2", "G3-A", "G3-B"):
+                        cats = [r for r in groups.values() if r["kind"] == "ランキング" and r["group"] == g]
+                        live = []
+                        for r in cats:
+                            add = dt.date.fromisoformat(r["category_added"])
+                            live.append(max(0, (dt.date(2026, 11, 9) - max(add, dt.date(2026, 11, 1))).days + 1))
+                        ia = sum((d.get(A, {}).get(NEW + r["url"], {}).get("impressions") or 0) for r in cats)
+                        cr.append([g, len(cats), min(r["category_added"] for r in cats)[5:] + "〜" + max(r["category_added"] for r in cats)[5:],
+                                   sum(live), f0(ia), f1(ia / sum(live)) if sum(live) else "—"])
+                    L += ["**公開日と、期間Aに検索に出られた日数（ランキング本体だけ）**", "",
+                          md_table(["群", "カテゴリ数", "公開日", "期間A中に公開していた日数の合計", "A 表示", "公開1日・1カテゴリあたりの表示"], cr), "",
+                          "- 公開してすぐに検索に出るとは限らないため、目安。", ""]
                 if any(g.startswith("G4?") for g in gb):
                     warnings.append("url-groups.csv に無い条件別ページがデータにある（G4? として数えた）。")
 
