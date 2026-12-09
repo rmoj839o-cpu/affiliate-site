@@ -1,5 +1,5 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "rows": [
   {
    "rank": 1,
@@ -30,19 +30,19 @@
   },
   {
    "rank": 4,
-   "short_name": "おせち 2027 ビストロおせち 洋風 1段重",
+   "short_name": "石井食品 一段重 減塩おせち 1人前 冷蔵",
    "early": null,
    "deadline": null,
-   "temp": "冷凍",
+   "temp": "冷蔵",
    "servings": "1人前",
    "dishes": null
   },
   {
    "rank": 5,
-   "short_name": "石井食品 一段重 減塩おせち 1人前 冷蔵",
+   "short_name": "おせち 2027 ビストロおせち 洋風 1段重",
    "early": null,
    "deadline": null,
-   "temp": "冷蔵",
+   "temp": "冷凍",
    "servings": "1人前",
    "dishes": null
   },
