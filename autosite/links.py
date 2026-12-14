@@ -23,6 +23,26 @@ def clean_name(name):
     return " ".join(name.split())
 
 
+# ランキングに表示する商品名から外す、お店の宣伝文句（「楽天1位」など。こちらの順位とまぎらわしい）
+PROMO = (r"位|冠|クーポン|OFF|オフ|％|%|円|特典|セール|SALE|ポイント|P\d|倍|限定|送料|発送|出荷|予約|入荷|最安|"
+         r"レビュー|受賞|獲得|話題|超目玉|配布|在庫|即納|即日|プレゼント|お得|TV紹介|迄|まで")
+RANK_CLAIM = re.compile(r"(?:楽天|mybest|総合|ランキング|Rank|\s)*\d+\s*(?:位|冠)(?:獲得|受賞|達成)?[!！]*")
+
+
+def display_name(name):
+    """表示用の商品名：宣伝の入った括弧（＼／【】「」★★）と「楽天1位」などを取り、ほかはそのまま残す。"""
+    def drop(m):
+        if re.search(PROMO, m.group(0)):
+            return " "
+        return " " + m.group(0).strip("＼／★◆") + " " if m.group(0)[0] in "＼★◆" else m.group(0)
+    name = re.sub(r"＼[^／]*／", drop, name)  # ＼…／ の中に【】が入っていることがあるので先に
+    name = re.sub(r"\[[^\]]*\]|【[^】]*】|「[^」]*」|★[^★]{0,40}★|◆[^◆]{0,40}◆", drop, name)
+    name = RANK_CLAIM.sub(" ", name)
+    name = re.sub(r"[＼／]", " ", name)
+    name = re.sub(r"^[\s★☆●◆■!！・]+", "", name)
+    return " ".join(name.split()) or name
+
+
 def search_query(name, max_words=4):
     name = clean_name(name)
     words = [w for w in name.split() if len(w) > 1]

@@ -66,6 +66,7 @@ def prepare(items, cfg, category=None, price_db=None):
     for i in items:
         i["links"] = links.store_links(i, cfg.get("affiliate", {}))
         i["short_name"] = links.search_query(i["name"], max_words=5)
+        i["display_name"] = links.display_name(i["name"])
         i["price_hist"] = prices.summary(price_db, i) if price_db is not None else None
     return items
 
@@ -161,9 +162,12 @@ def filter_items(items, category):
     must = category.get("must", "").split()
     min_price = category.get("min_price", 0)
     max_price = category.get("max_price", float("inf"))
+    # 違う種類の商品（炊飯器のランキングに入る電気圧力鍋など）を、商品名の先頭付近の言葉で外す
+    ng_name = category.get("ng_name", "").split()
     # 名前の後ろのほうに検索よけの言葉を並べた商品もあるので、宣伝文句を除いた名前の先頭付近だけを見る
     kept = [i for i in items
             if (not must or any(w in links.clean_name(i["name"])[:40] for w in must))
+            and not any(w in links.clean_name(i["name"])[:40] for w in ng_name)
             and min_price <= i["price"] <= max_price]
     if len(kept) < len(items):
         print(f"  関係なさそうな商品を{len(items) - len(kept)}件除外しました")
