@@ -57,15 +57,6 @@
   },
   {
    "rank": 7,
-   "short_name": "おせち 2027 子供 おせち 洋風",
-   "early": null,
-   "deadline": null,
-   "temp": "冷凍",
-   "servings": "1〜2人前",
-   "dishes": null
-  },
-  {
-   "rank": 8,
    "short_name": "おせち 2027年 20品 2~3人前 1段重",
    "early": null,
    "deadline": null,
@@ -74,13 +65,22 @@
    "dishes": "20品"
   },
   {
-   "rank": 9,
+   "rank": 8,
    "short_name": "おせち 2027 プレミアム和風おせち 1〜2人前 19品",
    "early": null,
    "deadline": null,
    "temp": "冷凍",
    "servings": "1〜2人前",
    "dishes": "19品"
+  },
+  {
+   "rank": 9,
+   "short_name": "おせち 2027 おせち料理 2027 生おせち",
+   "early": null,
+   "deadline": null,
+   "temp": "冷蔵",
+   "servings": "1人前",
+   "dishes": null
   },
   {
    "rank": 10,
