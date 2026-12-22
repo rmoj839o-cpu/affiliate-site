@@ -1319,19 +1319,19 @@
      "asukapainting:10000028": 2999,
      "meijo:10000000": 2680,
      "importshopaqua:10000488": 3790,
-     "goodcarsstyle:10000948": 4080,
+     "iwamotoshn:10000057": 3980,
      "r1-shop:10000164": 2999
     },
     "reviews": {
      "airrobo:10000003": 452,
      "tamba:10005738": 415,
-     "tokyopt:10000012": 1401,
-     "animestore:10000898": 1124,
-     "milicute-himawari:10000017": 10522,
-     "asukapainting:10000028": 1297,
+     "tokyopt:10000012": 1406,
+     "animestore:10000898": 1131,
+     "milicute-himawari:10000017": 10527,
+     "asukapainting:10000028": 1298,
      "meijo:10000000": 1111,
      "importshopaqua:10000488": 4127,
-     "goodcarsstyle:10000948": 612,
+     "iwamotoshn:10000057": 687,
      "r1-shop:10000164": 620
     }
    },
@@ -1344,21 +1344,21 @@
      "roomy:10016494": 27500,
      "duux-japan:10000100": 19800,
      "u-denki:10039975": 12800,
-     "importshopaqua:10013351": 18700,
      "paragon78:10002595": 19980,
+     "importshopaqua:10013351": 18700,
      "threeup:10000375": 14080,
      "e-kurashi:10044935": 13800
     },
     "reviews": {
-     "quads:10000095": 676,
+     "quads:10000095": 680,
      "roomy:10017920": 126,
      "matsucame:10071734": 263,
      "roomy:10016494": 410,
-     "duux-japan:10000100": 636,
+     "duux-japan:10000100": 637,
      "u-denki:10039975": 147,
+     "paragon78:10002595": 37,
      "importshopaqua:10013351": 69,
-     "paragon78:10002595": 36,
-     "threeup:10000375": 62,
+     "threeup:10000375": 63,
      "e-kurashi:10044935": 82
     }
    },
@@ -1407,11 +1407,11 @@
      "joisafakey:10000038": 810,
      "dearcologne:10000961": 369,
      "eunicedress:10001896": 178,
-     "tripleshop:10000214": 442,
-     "auc-risecreation:10004620": 7059,
+     "tripleshop:10000214": 444,
+     "auc-risecreation:10004620": 7064,
      "santaku:10000085": 157,
-     "stargenius:10000003": 953,
-     "irisplaza-r:10158594": 167,
+     "stargenius:10000003": 956,
+     "irisplaza-r:10158594": 168,
      "ysmya:10012255": 265,
      "baieitenfashionnigou:10000372": 212
     }
@@ -1424,7 +1424,7 @@
      "switchbot:10000280": 12980,
      "linkjapan-iot:10000001": 4980,
      "nature-remo:10000022": 7980,
-     "kitcut-ps:10130570": 7880,
+     "kitcut-ps:10130570": 7670,
      "dmastore:10000962": 2990
     },
     "reviews": {
@@ -1471,7 +1471,7 @@
     },
     "reviews": {
      "store-marufuku:10004578": 49,
-     "takagi-official:10000072": 141,
+     "takagi-official:10000072": 142,
      "yamakishi:10053626": 12,
      "homedeshop:10076818": 13,
      "daiyu8:10141500": 10,
@@ -1501,7 +1501,7 @@
      "sybr17:10000082": 114,
      "kozumuwan:10001168": 398,
      "sybr17:10000133": 272,
-     "akihome:10000016": 47,
+     "akihome:10000016": 48,
      "cosmone:10001951": 233,
      "fumitake:10000071": 84,
      "kozumuwan:10001406": 39,
@@ -1509,8 +1509,9 @@
     }
    },
    "electric-blanket": {
-    "top": "hitidear:10000192",
+    "top": "denkimono:10000020",
     "prices": {
+     "denkimono:10000020": 12800,
      "hitidear:10000192": 7980,
      "katushop:10000129": 12899,
      "nexmoov:10000071": 4080,
@@ -1519,20 +1520,19 @@
      "kukuya:10000147": 11980,
      "hagoogi:10000255": 8680,
      "momokashop:10000504": 4980,
-     "lifejoy-shop:10000093": 6656,
-     "migaber:10000081": 5780
+     "lifejoy-shop:10000093": 6656
     },
     "reviews": {
+     "denkimono:10000020": 582,
      "hitidear:10000192": 1327,
-     "katushop:10000129": 1309,
-     "nexmoov:10000071": 679,
-     "mpowjapan:10000823": 3732,
-     "itsube-souken:10000266": 3115,
+     "katushop:10000129": 1311,
+     "nexmoov:10000071": 680,
+     "mpowjapan:10000823": 3735,
+     "itsube-souken:10000266": 3122,
      "kukuya:10000147": 1619,
-     "hagoogi:10000255": 1245,
-     "momokashop:10000504": 590,
-     "lifejoy-shop:10000093": 1041,
-     "migaber:10000081": 1076
+     "hagoogi:10000255": 1250,
+     "momokashop:10000504": 593,
+     "lifejoy-shop:10000093": 1042
     }
    },
    "sleep-earphones": {
@@ -1552,9 +1552,9 @@
      "kandar-industry:10000015": 348,
      "kandar-industry:10000107": 323,
      "elephantdailystore:10000024": 49,
-     "anker:10002465": 48,
+     "anker:10002465": 49,
      "hakkutsu-market:10001972": 66,
-     "5tyle12345:10005172": 38,
+     "5tyle12345:10005172": 39,
      "shopkurano:10008474": 57,
      "spaceindustry:10000519": 31,
      "meisei:10002695": 285
@@ -1632,9 +1632,9 @@
      "msut:10001784": 1178,
      "gaoye:10000000": 1187,
      "snailax-shop:10000076": 822,
-     "lifeonproducts:10000359": 516,
+     "lifeonproducts:10000359": 517,
      "stargenius:10000061": 486,
-     "mikirona:10000063": 1443,
+     "mikirona:10000063": 1445,
      "hitidear:10000195": 362,
      "roomy:10016455": 724,
      "hitidear:10000121": 1133,
@@ -1656,7 +1656,7 @@
      "sunshine-store:10000555": 4080
     },
     "reviews": {
-     "importshopaqua:10009903": 276,
+     "importshopaqua:10009903": 277,
      "roomy:10011099": 409,
      "tiger-online:10003897": 675,
      "importshopaqua:10010734": 425,
@@ -1665,7 +1665,7 @@
      "snailax-shop:10000152": 361,
      "bruno-official:10000373": 317,
      "roomy:10017792": 297,
-     "sunshine-store:10000555": 509
+     "sunshine-store:10000555": 510
     }
    },
    "futon-dryer": {
@@ -1686,11 +1686,11 @@
      "enetroom:10183493": 720,
      "u-denki:10035837": 399,
      "a-price:10849818": 410,
-     "importshopaqua:10012459": 510,
+     "importshopaqua:10012459": 511,
      "insair:10003203": 494,
      "enetroom:10164479": 359,
      "k-home:10059750": 329,
-     "moosoo:10000614": 2428,
+     "moosoo:10000614": 2429,
      "irisplaza-r:10140541": 455,
      "gaoye:10000003": 467
     }
@@ -1698,10 +1698,10 @@
    "kerosene-fan-heater": {
     "top": "e-kurashi:10004062",
     "prices": {
-     "e-kurashi:10004062": 18800,
-     "townland-neo:10001404": 25480,
+     "e-kurashi:10004062": 17800,
+     "townland-neo:10001404": 25400,
      "e-kurashi:10047652": 20800,
-     "d-price:10095210": 17700,
+     "d-price:10095210": 17680,
      "e-sumail-style:10004295": 27378,
      "dainichi-webshop:10001595": 14960,
      "e-sumail-style:10004294": 33720
@@ -1744,9 +1744,8 @@
     }
    },
    "single-microwave": {
-    "top": "twinbird:10000731",
+    "top": "yamazenkaden:10002642",
     "prices": {
-     "twinbird:10000731": 14800,
      "yamazenkaden:10002642": 9980,
      "rcmdse:16999046": 7899,
      "comfee-kitchen:10000004": 9780,
@@ -1755,19 +1754,20 @@
      "e-kurashi:10043075": 11800,
      "e-kitchen:10007417": 9980,
      "a-price:10712948": 14980,
-     "kadenrand:10114138": 15800
+     "kadenrand:10114138": 15800,
+     "k-kitchen:10000015": 9980
     },
     "reviews": {
-     "twinbird:10000731": 135,
      "yamazenkaden:10002642": 81,
      "rcmdse:16999046": 344,
      "comfee-kitchen:10000004": 235,
      "yamazenkaden:10003579": 118,
-     "twinbird:10000021": 385,
+     "twinbird:10000021": 386,
      "e-kurashi:10043075": 98,
      "e-kitchen:10007417": 575,
      "a-price:10712948": 77,
-     "kadenrand:10114138": 122
+     "kadenrand:10114138": 122,
+     "k-kitchen:10000015": 84
     }
    },
    "small-fridge": {
@@ -1805,11 +1805,11 @@
      "satoudenkiya:10000011": 15980,
      "cocoa:10007103": 19800,
      "importshopaqua:10010532": 14300,
-     "sanwa-shop:10000034": 14998,
+     "sanwa-shop:10000034": 15800,
      "satoudenkiya:10000029": 25980,
      "tokyomicro:10000003": 12580,
      "bandc:10200327": 12910,
-     "sanwa-shop:10000073": 16800
+     "dantotsu-online:10005466": 12480
     },
     "reviews": {
      "bonako-shop2:10000088": 3553,
@@ -1821,7 +1821,7 @@
      "satoudenkiya:10000029": 112,
      "tokyomicro:10000003": 470,
      "bandc:10200327": 197,
-     "sanwa-shop:10000073": 45
+     "dantotsu-online:10005466": 418
     }
    },
    "circulator": {
@@ -1844,7 +1844,7 @@
      "quads:10000068": 808,
      "matsucame:10072396": 222,
      "duux-japan:10000073": 125,
-     "air-rhizome:10014590": 1276,
+     "air-rhizome:10014590": 1278,
      "threeup:10000216": 148,
      "siroca:10000043": 92,
      "importshopaqua:10002478": 224,
@@ -1893,8 +1893,8 @@
      "forjoyhome:10000315": 6180
     },
     "reviews": {
-     "ryohinseikatsukan:10000103": 963,
-     "blueair:10000206": 1748,
+     "ryohinseikatsukan:10000103": 964,
+     "blueair:10000206": 1750,
      "ryohinseikatsukan:10000113": 1619,
      "ksk-shop:10000035": 44,
      "duux-japan:10000071": 65,
@@ -1913,23 +1913,23 @@
      "superdeal:10004405": 25800,
      "e-kurashi:10017849": 37800,
      "e-kurashi:10014983": 22800,
-     "l-plus:10021130": 15800,
-     "tansu:10056825": 24999,
-     "saeikan68:10000585": 5680,
-     "shopworld:10137163": 16780,
-     "gaoye:10000072": 19980
+     "forjoyhome:10000299": 29999,
+     "fithome:10000005": 29999,
+     "yamazenkaden:10006348": 14800,
+     "shopworld:10142434": 11980,
+     "tansu:10056825": 24999
     },
     "reviews": {
      "forjoyhome:10000298": 614,
      "importshopaqua:10006578": 606,
-     "superdeal:10004405": 788,
+     "superdeal:10004405": 794,
      "e-kurashi:10017849": 319,
      "e-kurashi:10014983": 2222,
-     "l-plus:10021130": 204,
-     "tansu:10056825": 170,
-     "saeikan68:10000585": 137,
-     "shopworld:10137163": 1675,
-     "gaoye:10000072": 106
+     "forjoyhome:10000299": 56,
+     "fithome:10000005": 40,
+     "yamazenkaden:10006348": 85,
+     "shopworld:10142434": 55,
+     "tansu:10056825": 170
     }
    },
    "small-washer": {
@@ -1965,25 +1965,25 @@
      "panasonic-store:10000005": 34967,
      "tescom-japan:10000036": 4480,
      "iapos:10000018": 6980,
+     "tescom-japan:10000227": 8690,
      "chouchou-store:10001355": 33000,
      "kukuya:10000154": 12980,
      "roomy:10016274": 4950,
      "kukuya:10000117": 8980,
      "chouchou-store:10001693": 41800,
-     "mikirona:10000085": 5980,
-     "baselab:10000361": 6400
+     "mikirona:10000085": 5980
     },
     "reviews": {
-     "panasonic-store:10000005": 1266,
+     "panasonic-store:10000005": 1267,
      "tescom-japan:10000036": 2662,
-     "iapos:10000018": 1115,
+     "iapos:10000018": 1118,
+     "tescom-japan:10000227": 764,
      "chouchou-store:10001355": 965,
      "kukuya:10000154": 697,
      "roomy:10016274": 716,
      "kukuya:10000117": 2894,
      "chouchou-store:10001693": 791,
-     "mikirona:10000085": 9008,
-     "baselab:10000361": 1791
+     "mikirona:10000085": 9013
     }
    },
    "toaster": {
@@ -1992,25 +1992,25 @@
      "monogallery:10004091": 15318,
      "kinooto:10003191": 12980,
      "patie:10112294": 5500,
-     "twinbird:10000930": 25800,
      "toffy:10008554": 5500,
      "cocoa:10008007": 22220,
      "toffy:10007143": 7920,
      "a-price:11160246": 3480,
      "comfee-kitchen:10000063": 3480,
-     "yamazenkaden:10002094": 3980
+     "yamazenkaden:10002094": 3980,
+     "e-kurashi:10008024": 3781
     },
     "reviews": {
      "monogallery:10004091": 1120,
      "kinooto:10003191": 143,
      "patie:10112294": 98,
-     "twinbird:10000930": 79,
      "toffy:10008554": 109,
      "cocoa:10008007": 108,
      "toffy:10007143": 262,
      "a-price:11160246": 173,
      "comfee-kitchen:10000063": 577,
-     "yamazenkaden:10002094": 275
+     "yamazenkaden:10002094": 275,
+     "e-kurashi:10008024": 502
     }
    },
    "pressure-cooker": {
@@ -2019,10 +2019,10 @@
      "enetwakuwaku:10146610": 15800,
      "tiger-online:10005099": 21800,
      "roomy-garden:10022104": 19800,
-     "sommelier:10011031": 14800,
      "apricot-r:10017682": 19800,
      "plywood:10018034": 19800,
      "roomy:10014664": 19800,
+     "plywoodzakka:10045727": 19800,
      "coconial:10005090": 11880,
      "yamada-denki:10593730": 20363,
      "sommelier:10011445": 11480
@@ -2031,10 +2031,10 @@
      "enetwakuwaku:10146610": 119,
      "tiger-online:10005099": 131,
      "roomy-garden:10022104": 78,
-     "sommelier:10011031": 42,
      "apricot-r:10017682": 49,
      "plywood:10018034": 1158,
      "roomy:10014664": 860,
+     "plywoodzakka:10045727": 25,
      "coconial:10005090": 56,
      "yamada-denki:10593730": 35,
      "sommelier:10011445": 29
@@ -2049,10 +2049,10 @@
      "dearcologne:10001336": 3290,
      "dondon:10008101": 1980,
      "bedroom:10068337": 2999,
-     "nissen-r:10962779": 3999,
      "aooka:10000743": 3499,
+     "nissen-r:10962779": 2989,
      "osharewalker:10014004": 2490,
-     "ran0000:10000042": 2990
+     "bbstyle:10089999": 2480
     },
     "reviews": {
      "bedroom:10066948": 772,
@@ -2061,10 +2061,10 @@
      "dearcologne:10001336": 1440,
      "dondon:10008101": 508,
      "bedroom:10068337": 315,
-     "nissen-r:10962779": 697,
      "aooka:10000743": 676,
+     "nissen-r:10962779": 699,
      "osharewalker:10014004": 569,
-     "ran0000:10000042": 356
+     "bbstyle:10089999": 904
     }
    },
    "foot-massager": {
@@ -2082,14 +2082,14 @@
      "souda-1959:10000003": 17800
     },
     "reviews": {
-     "atex-net:10001706": 416,
+     "atex-net:10001706": 417,
      "roomy:10014274": 1161,
      "atex-net:10001779": 1161,
      "leapgrow:10000735": 525,
      "lazboy-q:10000023": 1276,
      "souda-1959:10000071": 296,
      "lazboy-q:10000000": 659,
-     "nissoplus:10000178": 4570,
+     "nissoplus:10000178": 4571,
      "butterflyshop:10000245": 186,
      "souda-1959:10000003": 914
     }
@@ -2141,8 +2141,8 @@
      "tcl-flagship:10000000": 123,
      "sanwa-shop:10000013": 236,
      "sanwa-shop:10000017": 66,
-     "etoeofficial:10000004": 3328,
-     "tandc2:10000037": 2484,
+     "etoeofficial:10000004": 3332,
+     "tandc2:10000037": 2485,
      "entamefactory:10000310": 5424,
      "tandc2:10000038": 378,
      "miraarc:10000057": 3795
@@ -2166,7 +2166,7 @@
      "boniq-store:10000024": 115,
      "hismileshop:10000000": 164,
      "myhomeshop:10000411": 419,
-     "tsunagu-marche:10000001": 1314,
+     "tsunagu-marche:10000001": 1315,
      "bruno-official:10001370": 52,
      "boniq-store:10000025": 32,
      "hismileshop:10000012": 25,
@@ -2221,7 +2221,7 @@
      "bos-shop:10000070": 246,
      "scandinavie:10010116": 331,
      "h2brothers:10001880": 11160,
-     "twinklegoods:10000107": 296,
+     "twinklegoods:10000107": 297,
      "aquatalk:10000172": 508,
      "yukaiya:10001268": 447,
      "aquatalk:10000314": 4115,
@@ -2234,26 +2234,26 @@
     "prices": {
      "liberty-base:10002107": 27483,
      "plywood:10019871": 25960,
-     "toyotomi-homeplus:10000017": 26400,
      "e-kurashi:10009269": 19800,
      "e-kurashi:10009552": 14800,
      "paseco:10000008": 20900,
      "a-price:10771925": 40800,
      "minatodenk:10531866": 22150,
-     "kadecoco:10018722": 33800,
-     "santaku:10000159": 15800
+     "minatodenk:10531871": 21820,
+     "santaku:10000159": 15800,
+     "ryusho8888:10000025": 13780
     },
     "reviews": {
      "liberty-base:10002107": 54,
      "plywood:10019871": 521,
-     "toyotomi-homeplus:10000017": 71,
      "e-kurashi:10009269": 216,
      "e-kurashi:10009552": 307,
      "paseco:10000008": 150,
      "a-price:10771925": 40,
      "minatodenk:10531866": 40,
-     "kadecoco:10018722": 34,
-     "santaku:10000159": 74
+     "minatodenk:10531871": 98,
+     "santaku:10000159": 76,
+     "ryusho8888:10000025": 48
     }
    },
    "gas-stove": {
@@ -2264,11 +2264,11 @@
      "emon-shop:10057813": 10480,
      "peaceup:10011728": 19800,
      "try3:10036249": 18999,
+     "emedama:11321724": 10480,
      "i-collect:10012557": 13980,
      "good-item:10002789": 17700,
-     "emedama:11321724": 10880,
-     "i-collect:10012239": 33100,
-     "auc-pcfreak:10004920": 11980
+     "auc-pcfreak:10004920": 11980,
+     "i-collect:10012239": 33100
     },
     "reviews": {
      "homeshop:10357089": 34,
@@ -2276,11 +2276,11 @@
      "emon-shop:10057813": 5,
      "peaceup:10011728": 5,
      "try3:10036249": 5,
+     "emedama:11321724": 24,
      "i-collect:10012557": 6,
      "good-item:10002789": 8,
-     "emedama:11321724": 23,
-     "i-collect:10012239": 20,
-     "auc-pcfreak:10004920": 9
+     "auc-pcfreak:10004920": 9,
+     "i-collect:10012239": 20
     }
    },
    "bousai-set": {
@@ -2321,8 +2321,8 @@
      "chanponsaraudon:10000016": 1000
     },
     "reviews": {
-     "kurashido:10000448": 438,
-     "noza-mart:10000108": 739,
+     "kurashido:10000448": 440,
+     "noza-mart:10000108": 740,
      "monoroots:10000488": 491,
      "peaceup:10010947": 620,
      "comoshop:10000054": 3828,
@@ -2334,26 +2334,26 @@
     "prices": {
      "monoroots:10000731": 2980,
      "seishoku3941:10000015": 2100,
+     "peaceup:10010683": 5179,
      "jyonetsubatake:10000342": 1248,
      "magokoro-eshop:10001363": 3499,
+     "peaceup:10011285": 6350,
      "ix-ix:10001270": 1680,
      "ix-ix:10000242": 1682,
      "bousai-pro-shop:10000019": 3599,
-     "heimat:10001340": 2250,
-     "pockybear:10041157": 6804,
-     "mizuomoi:10000009": 1785
+     "heimat:10001340": 2250
     },
     "reviews": {
      "monoroots:10000731": 113,
      "seishoku3941:10000015": 155,
+     "peaceup:10010683": 101,
      "jyonetsubatake:10000342": 2359,
      "magokoro-eshop:10001363": 61,
+     "peaceup:10011285": 196,
      "ix-ix:10001270": 268,
      "ix-ix:10000242": 1953,
      "bousai-pro-shop:10000019": 44,
-     "heimat:10001340": 70,
-     "pockybear:10041157": 53,
-     "mizuomoi:10000009": 190
+     "heimat:10001340": 70
     }
    },
    "led-lantern": {
@@ -2376,7 +2376,7 @@
      "rockpals:10000160": 240,
      "mtkshop:10010525": 514,
      "dmastore:10000569": 295,
-     "yiprefer:10002589": 1968,
+     "yiprefer:10002589": 1969,
      "minatodenk:10752092": 250,
      "ashop:10004401": 316,
      "cole:10000003": 395,
@@ -2450,15 +2450,15 @@
      "blackwolf:10000335": 2000
     },
     "reviews": {
-     "hrktonya:10000104": 106,
+     "hrktonya:10000104": 108,
      "k-power:10000161": 1086,
      "lepro:10000149": 75,
-     "hrktonya:10000084": 358,
+     "hrktonya:10000084": 359,
      "lepro:10000147": 226,
      "cercano:10000000": 133,
      "vanilla-vague:10522052": 619,
      "relief10:10001606": 680,
-     "hsj2017:10000043": 145,
+     "hsj2017:10000043": 146,
      "blackwolf:10000335": 58
     }
    },
@@ -2466,7 +2466,7 @@
     "top": "good-item:10002480",
     "prices": {
      "good-item:10002480": 6950,
-     "a-price:10932525": 7480,
+     "a-price:10932525": 7280,
      "gaskigu-shop-r:10001093": 7200,
      "k-home:10087636": 3100,
      "bruno-official:10001235": 7150,
@@ -2491,7 +2491,7 @@
      "hidakara:10000358": 3980,
      "salondelien20180830:10000064": 9880,
      "oiwaizen:10001452": 7650,
-     "oiwaizen:10001156": 9000,
+     "oiwaizen:10001156": 7650,
      "france-ya:10002097": 7350,
      "gakouin:10000392": 16200
     },
@@ -2523,7 +2523,7 @@
      "magokoro-careshoku:10000117": 3780
     },
     "reviews": {
-     "greenspoon:10000119": 272,
+     "greenspoon:10000119": 273,
      "delicube:10000110": 184,
      "polar-star:10000018": 330,
      "watami-direct:10000064": 153,
@@ -2588,26 +2588,26 @@
     "prices": {
      "wwff:10000021": 1780,
      "eu-oukoku:10000721": 2050,
+     "muchicorofarm:10000009": 2680,
      "bundara:10002042": 1880,
      "medakastory:10002098": 2180,
      "medakastory:10002029": 3380,
      "amachan:10000013": 2480,
      "amachan:10000003": 2880,
      "empirica:10000741": 1680,
-     "kumamoto-food:10001676": 1222,
-     "misaki-kajuen:10000292": 6380
+     "kumamoto-food:10001676": 1222
     },
     "reviews": {
      "wwff:10000021": 404,
      "eu-oukoku:10000721": 451,
+     "muchicorofarm:10000009": 364,
      "bundara:10002042": 681,
      "medakastory:10002098": 534,
-     "medakastory:10002029": 2071,
+     "medakastory:10002029": 2073,
      "amachan:10000013": 379,
-     "amachan:10000003": 829,
-     "empirica:10000741": 1433,
-     "kumamoto-food:10001676": 1692,
-     "misaki-kajuen:10000292": 4715
+     "amachan:10000003": 835,
+     "empirica:10000741": 1434,
+     "kumamoto-food:10001676": 1692
     }
    }
   }
