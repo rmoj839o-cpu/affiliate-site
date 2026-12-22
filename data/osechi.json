@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "rows": [
   {
    "rank": 1,
@@ -75,21 +75,21 @@
   },
   {
    "rank": 9,
-   "short_name": "おせち 2027 洋風 オードブル 洋風おせち",
-   "early": null,
-   "deadline": null,
-   "temp": "冷凍",
-   "servings": "1人前",
-   "dishes": "10品"
-  },
-  {
-   "rank": 10,
    "short_name": "おせち 2027 おせち料理 2027 生おせち",
    "early": null,
    "deadline": null,
    "temp": "冷蔵",
    "servings": "1人前",
    "dishes": null
+  },
+  {
+   "rank": 10,
+   "short_name": "おせち 2027 洋風 個食 オードブル",
+   "early": null,
+   "deadline": null,
+   "temp": "冷凍",
+   "servings": "1人前",
+   "dishes": "18品"
   }
  ],
  "evidence": [
