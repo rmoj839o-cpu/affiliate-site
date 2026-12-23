@@ -1,5 +1,5 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-24",
  "rows": [
   {
    "rank": 1,
@@ -12,21 +12,21 @@
   },
   {
    "rank": 2,
-   "short_name": "おせち 2027 2人前 年内配送 和風",
-   "early": null,
-   "deadline": null,
-   "temp": "常温",
-   "servings": "2人前",
-   "dishes": "7品"
-  },
-  {
-   "rank": 3,
    "short_name": "おせち 2027 予約 東京 監修",
    "early": null,
    "deadline": null,
    "temp": "冷凍",
    "servings": "3人前",
    "dishes": "27品"
+  },
+  {
+   "rank": 3,
+   "short_name": "おせち 1人前 一人用 5品 予約",
+   "early": null,
+   "deadline": null,
+   "temp": "常温",
+   "servings": "2〜3人前",
+   "dishes": "5品"
   },
   {
    "rank": 4,
@@ -39,12 +39,12 @@
   },
   {
    "rank": 5,
-   "short_name": "おせち 1人前 一人用 5品 予約",
+   "short_name": "おせち 2027 2人前 年内配送 和風",
    "early": null,
    "deadline": null,
    "temp": "常温",
-   "servings": "2〜3人前",
-   "dishes": "5品"
+   "servings": "2人前",
+   "dishes": "7品"
   },
   {
    "rank": 6,
@@ -66,35 +66,15 @@
   },
   {
    "rank": 8,
-   "short_name": "おせち 2027 プレミアム和風おせち 1〜2人前 19品",
-   "early": null,
-   "deadline": null,
-   "temp": "冷凍",
-   "servings": "1〜2人前",
-   "dishes": "19品"
-  },
-  {
-   "rank": 9,
    "short_name": "おせち 2027 おせち料理 2027 生おせち",
    "early": null,
    "deadline": null,
    "temp": "冷蔵",
    "servings": "1人前",
    "dishes": null
-  },
-  {
-   "rank": 10,
-   "short_name": "おせち 2027 洋風 個食 オードブル",
-   "early": null,
-   "deadline": null,
-   "temp": "冷凍",
-   "servings": "1人前",
-   "dishes": "18品"
   }
  ],
  "evidence": [
-  "",
-  "",
   "",
   "",
   "",
