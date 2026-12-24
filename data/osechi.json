@@ -1,5 +1,5 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "rows": [
   {
    "rank": 1,
@@ -12,33 +12,6 @@
   },
   {
    "rank": 2,
-   "short_name": "おせち 2027 予約 東京 監修",
-   "early": null,
-   "deadline": null,
-   "temp": "冷凍",
-   "servings": "3人前",
-   "dishes": "27品"
-  },
-  {
-   "rank": 3,
-   "short_name": "おせち 1人前 一人用 5品 予約",
-   "early": null,
-   "deadline": null,
-   "temp": "常温",
-   "servings": "2〜3人前",
-   "dishes": "5品"
-  },
-  {
-   "rank": 4,
-   "short_name": "おせち 2027 ビストロおせち 洋風 1段重",
-   "early": null,
-   "deadline": null,
-   "temp": "冷凍",
-   "servings": "1人前",
-   "dishes": null
-  },
-  {
-   "rank": 5,
    "short_name": "おせち 2027 2人前 年内配送 和風",
    "early": null,
    "deadline": null,
@@ -47,16 +20,25 @@
    "dishes": "7品"
   },
   {
-   "rank": 6,
-   "short_name": "2027 冷蔵 一段重 生おせち 1人前",
+   "rank": 3,
+   "short_name": "おせち 2027 ビストロおせち 洋風 1段重",
    "early": null,
    "deadline": null,
-   "temp": "冷蔵",
+   "temp": "冷凍",
    "servings": "1人前",
    "dishes": null
   },
   {
-   "rank": 7,
+   "rank": 4,
+   "short_name": "おせち 1人前 一人用 5品 予約",
+   "early": null,
+   "deadline": null,
+   "temp": "常温",
+   "servings": "2〜3人前",
+   "dishes": "5品"
+  },
+  {
+   "rank": 5,
    "short_name": "おせち 2027年 20品 2~3人前 1段重",
    "early": null,
    "deadline": null,
@@ -65,7 +47,7 @@
    "dishes": "20品"
   },
   {
-   "rank": 8,
+   "rank": 6,
    "short_name": "おせち 2027 おせち料理 2027 生おせち",
    "early": null,
    "deadline": null,
@@ -77,9 +59,7 @@
  "evidence": [
   "",
   "",
-  "",
-  "",
-  "",
+  "届け お届け希望日より5日前の正午までにご注文ください。 沖縄・離島へのお届けは締め切りました。 現在ご注文いただいても年内のお届けはできません。 また、下記地域へのお",
   "",
   "",
   ""
