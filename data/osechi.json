@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "rows": [
   {
    "rank": 1,
@@ -21,15 +21,6 @@
   },
   {
    "rank": 3,
-   "short_name": "おせち 2027 ビストロおせち 洋風 1段重",
-   "early": null,
-   "deadline": null,
-   "temp": "冷凍",
-   "servings": "1人前",
-   "dishes": null
-  },
-  {
-   "rank": 4,
    "short_name": "おせち 1人前 一人用 5品 予約",
    "early": null,
    "deadline": null,
@@ -38,7 +29,7 @@
    "dishes": "5品"
   },
   {
-   "rank": 5,
+   "rank": 4,
    "short_name": "おせち 2027年 20品 2~3人前 1段重",
    "early": null,
    "deadline": null,
@@ -47,7 +38,7 @@
    "dishes": "20品"
   },
   {
-   "rank": 6,
+   "rank": 5,
    "short_name": "おせち 2027 おせち料理 2027 生おせち",
    "early": null,
    "deadline": null,
@@ -59,7 +50,6 @@
  "evidence": [
   "",
   "",
-  "届け お届け希望日より5日前の正午までにご注文ください。 沖縄・離島へのお届けは締め切りました。 現在ご注文いただいても年内のお届けはできません。 また、下記地域へのお",
   "",
   "",
   ""
