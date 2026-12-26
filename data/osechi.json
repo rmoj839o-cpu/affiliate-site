@@ -1,18 +1,18 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "rows": [
   {
    "rank": 1,
-   "short_name": "おせち 2027年 中華おせち 冷蔵 一段重",
+   "short_name": "おせち 1人前 年内配送 一人用 5品",
    "early": null,
    "deadline": null,
-   "temp": "冷蔵",
-   "servings": "1人前",
-   "dishes": "20品"
+   "temp": "常温",
+   "servings": "2〜3人前",
+   "dishes": "5品"
   },
   {
    "rank": 2,
-   "short_name": "おせち 2027 2人前 年内配送 和風",
+   "short_name": "おせち 2人前 年内配送 2027 和風",
    "early": null,
    "deadline": null,
    "temp": "常温",
@@ -21,24 +21,6 @@
   },
   {
    "rank": 3,
-   "short_name": "おせち 1人前 一人用 5品 予約",
-   "early": null,
-   "deadline": null,
-   "temp": "常温",
-   "servings": "2〜3人前",
-   "dishes": "5品"
-  },
-  {
-   "rank": 4,
-   "short_name": "おせち 2027年 20品 2~3人前 1段重",
-   "early": null,
-   "deadline": null,
-   "temp": "冷凍",
-   "servings": "2〜3人前",
-   "dishes": "20品"
-  },
-  {
-   "rank": 5,
    "short_name": "おせち 2027 おせち料理 2027 生おせち",
    "early": null,
    "deadline": null,
@@ -48,8 +30,6 @@
   }
  ],
  "evidence": [
-  "",
-  "",
   "",
   "",
   ""
