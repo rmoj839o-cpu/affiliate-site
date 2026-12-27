@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "rows": [
   {
    "rank": 1,
@@ -18,19 +18,9 @@
    "temp": "常温",
    "servings": "2人前",
    "dishes": "7品"
-  },
-  {
-   "rank": 3,
-   "short_name": "おせち 2027 おせち料理 2027 生おせち",
-   "early": null,
-   "deadline": null,
-   "temp": "冷蔵",
-   "servings": "1人前",
-   "dishes": null
   }
  ],
  "evidence": [
-  "",
   "",
   ""
  ]
