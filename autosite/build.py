@@ -139,6 +139,29 @@ def active_categories(categories, now):
     return active
 
 
+def off_season_answer(q, resting):
+    """お休み中のランキングの記事を、URLを残したまま広告なしの読み物にする（記事の off_season に書いた内容を使う）。
+
+    お休み中のランキングへのリンクは文字だけにして、404へのリンクを残さない。
+    季節が来てランキングが戻れば、もとの記事がそのまま出る。
+    """
+    off = q["off_season"]
+    q = {k: v for k, v in q.items() if k not in ("off_season", "show_services", "products", "service")}
+    link = r"\[([^\]]+)\]\(/(?:" + "|".join(map(re.escape, sorted(resting))) + r")/[^)]*\)"
+
+    def clean(x):
+        if isinstance(x, list):
+            return [clean(v) for v in x if not (isinstance(v, str) and any(d in v for d in off.get("drop", [])))]
+        if isinstance(x, dict):
+            return {k: clean(v) for k, v in x.items()}
+        return re.sub(link, r"\1", x) if isinstance(x, str) else x
+
+    q = clean({**q, "answer": off.get("answer", q["answer"]), "updated": off.get("updated") or q.get("updated"),
+               "sections": [{"h": off["h"], "body": off["body"]}] + q["sections"]})
+    q["category"] = ""
+    return q
+
+
 # 文章の中に置ける広告（services/*.json の "inline": "名前" がついたテキスト広告）。広告主のコードはそのまま使う
 INLINE_ADS = {}
 
@@ -188,7 +211,9 @@ def main():
     guides_path = ROOT / "guides.json"
     guides = json.loads(guides_path.read_text(encoding="utf-8")) if guides_path.exists() else {}
     now = datetime.now(JST)
+    all_slugs = {c["slug"] for c in cfg["categories"]}
     cfg["categories"] = active_categories(cfg["categories"], now)
+    resting = all_slugs - {c["slug"] for c in cfg["categories"]}  # 季節外でお休み中のランキング
 
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape())
     env.filters["mk"] = mark_text
@@ -321,6 +346,8 @@ def main():
     by_slug = {c["slug"]: c for c in built}
     columns = [c for c in columns if c["category"] in by_slug]
     # category が空のページは、ランキングや広告とは結びつけない読み物（防災など）
+    # ただし off_season を書いた記事は、ランキングがお休みでもURLを残す
+    answers = [off_season_answer(q, resting) if q["category"] in resting and q.get("off_season") else q for q in answers]
     answers = [q for q in answers if not q["category"] or q["category"] in by_slug]
 
     # トップページは毎日ちがう特集カテゴリを出して、値下がり・急上昇もまとめる
